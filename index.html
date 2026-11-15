@@ -1,0 +1,3144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>Crew Watch Rota</title>
+<meta name="theme-color" content="#0B2A3B">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMTYgMjE2Ij48cmVjdCB3aWR0aD0iMjE2IiBoZWlnaHQ9IjIxNiIgZmlsbD0iI0ZGRkZGRiIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzE1Mzg1QSIgc3Ryb2tlLXdpZHRoPSI3LjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+PHBhdGggZD0iTTI4LjggMjguOCAxMDggMTA4TTE4Ny4yIDE4Ny4yIDEwOCAxMDhNMTg3LjIgMjguOCAxMDggMTA4TTI4LjggMTg3LjIgMTA4IDEwOCIvPjwvZz48Y2lyY2xlIGN4PSIxMDgiIGN5PSIxMDgiIHI9IjEzLjIiIGZpbGw9IiNGRkZGRkYiIHN0cm9rZT0iIzE1Mzg1QSIgc3Ryb2tlLXdpZHRoPSI3LjIiLz48L3N2Zz4=">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAJgElEQVR4nOzde3BcVQHH8d/uRm2SPigaB6U++jJ9qPQRhoFpaEexkJSKFGolM+qUthH5h+IYWvQPO+gUrWWAkZkS0wFl4mSkKE5pedgBC38oIlotEZu0nVRIp6WkLSFpC012l5MsDem9e5ZN7r3nnsfv2/6RnCQ7Sc4nd+/ee+7ckmw2C8byVQLGJBEHk0YcTBpxMGnEwaQRB5NGHEwacTBpxMGkEQeTRhxMGnEwacTBpBEHk0YcTBpxMGnEwaQRB5NGHExaEmF08LUjhw4fA9Ogjs43xH+EUdAtRzabXbuxqWXH8+Lt717/1U0NKxOJBFgcibm445cP//bxZxHSXKQ2bNiAAG188NGt2/6ce/s/+zoOv3H8mup59KG+TCZz+91bm7f/JfeumIt0OlNdNRsBSgS5NKG759T0xfWewZuuXXjfj9bQh8pyMnLb76FSqeSBXU3lpWMw2gI9rZzt6/cP5r5F+lBWXhkiseUQIUCBdkgrLpyworbaPy6+UfHtginp9nP7fJ7qli4aV16GAAXd56hdWNV5tKt1//8946+0i5cvJ66png8WZbf9rLFl5wv+cSFDbLwRrKA4RFcvmCcctLbn8dHJ/dPIEk8ZA68T88kIa7cvBBzim7h6wdy8PsQIX79EkWw/A6G+IAgBB+hDbWpkICwcoA9VKZOBEHGAPqJPpQyEiwP0EWWKZSB0HKCPaFIvA1HgAH2EXSwyEBEO0Ed4xSUD0eEAfYRRjDIQKQ7QR7DilYGocYA+RlvsMqAAB+hj5OkgA2pwgD5GkiYyoAwH6KO49JEBlThAHx+WVjKgGAfoQ55uMqAeB+gjXxrKQCw4QB/np6cMxIUD9HEubWUgRhygD71lIF4ccNuH5jIQOw646kN/GdABB9zzYYQMaIIDLvkwRQb0wQE3fBgkA1rhgO0+zJIB3XDAXh/GyYCGOGCjDxNlQE8csMuHoTKgLQ7Y4sNcGdAZB8z3YbQMaI4DJvswXQb0xwEzfVggA0bggGk+7JABU3DAHB/WyIBBOGCCD5tkwCwc0NuHZTJgHA7o6sM+GTARB/TzYaUMGIoDOvmwVQbMxQE9fFgsA0bjQNw+7JYB03EgPh/Wy4AFOBCHDxdkwA4cUOvDERmwBgdU+XBHBmzCgeh9OCUDluFAlD5ckwErbzqcTCbvvXM1zt1tbnie+8/19af/tud/z72495+t+4+8efLNE90YvDfZpyomVn1p+lVXzLnsksqSVApOykDAu0PqXOHp3Lzu5ubtu+956PFjx98q8CAXVUxsWLVsRW11w6aHXZMBi3FA7kP8yOPKS3tPv1Pk44wtL+3pPe0XYLcM2I0D+XwM/rTZBEY2o4O/pfMYWC8DYd3LXtty+x9iInPvDkxxdsQy8L6L7NAfkgsyYD0ODPMxMLWJ7KhndOALEwNAHJEB659Whurr659Re0tP7xn/h6q+OO2bNdVfmHxx5eRJ4t22js62jsO/3/nCv1496P/kCePK2p5uFODgQK7geOgPu9Zv/o1n8KMfKVlfv/zWuiXJpHczkMlkH/jdjk1Nj/lvyX7P+lXfvu4rcCAncPSePlO1bO2J7t7hgwLE01vvmjNzSoEv3PPqwZo1PxFQhg9+YuL4l/94X9mYj8H2nNg8PvHcSx4ZonVrbiwsQzR31tQf3rzMM9h18u2du/8BB3ICx9/3tntGvlw5+bbvXFfEl+IHK6+fPe2znsGXfA9oZU7gaO/o9IysWr7Yv5+RN/FpK2/4mmdQ7LHCgSw8t+Lv2PFuz8j0z30aRef/5MIH3a3JCRxiL8EzMnPKJBTdtM/7cXTDgZx4WvF36kyxJ1ZE2UzGO5LNwIGcwCHOwntGXvGt9ijQ3rZDnpFPfvwCOJAjOMZ7Rlr3jwhHh2eEOOzJfzzjkT896z/0mbcz755t3r7bMzh31hQ4kBM4liy61DPy+pEucWi8iC/FL379WOfRLu8DLrwUDuQEjsvnzKycfLFn8FfNO/KeWhvey60HtrQ86RmcNfUzl11SCQdyAoc4kNWw+gbPoDip9PVb7nqgeYfn1EkuMXj/I9u/cetP/eee7lhzI9zIlbOy6XR6Rs33u3tO+T+UO2UvztfPmDopnc60Hzpc4JT9BePLxSl7FxZzwBEc7y8WfOL5bGI0y8CGyg78S9QtdWWxj/1HSD9YRpoYXEE62jnN/RUJEp7rGyzOchyeBcZiOgeneMSLBbM4b4GxIz5s3iHNe2nCwGwmEmPLxhT/OGPLS4UNDwPxsGs3Ntn9pGwtjgIXNdVdu7DtmcZNDSs/9EDnRRUTN69bte+pLXVLF/k/ar0PO3dIi7x6sa8//eK/9+366549/z3ouRxy3uxpV10x5/K5M3g5pFVFNJEO+rDtKvvoptD0+3uMIqtwRP3H7ZoPe3Co2ew75cMSHCp3CNzxYQMO9buKjvgwHkdcLyJc8GE2jnhfXlrvw2AcOhx4sNuHqTj0OSRlsQ8jceh2sNJWH+bh0PMwtpU+DMOh8wkO+3yYhEP/U1+W+TAGhyknRW3yYQYOs06XW+PDABwmLqSww4fuOMxdYmOBD61xmL74ynQf+uKwY1me0T40xWHTgk1zfeiIw76lvIb60A6HrYu8TfShFw67l/8b50MjHC5cGGKWD11wuHPJkEE+tMDh2sVkpviIH4ejl6Ga4CNmHG7KyKW/jzhxuCwjl+Y+YsNBGbl09hEPDsoYnrY+YsBBGf709KEaB2XI0tCHUhyUUTjdfKjDQRnFpJUPRTgoo/j08aECB2WMNE18RI6DMkaXDj6ixUEZQYrdR4Q4KCN48fqICgdlhFWMPiLBQRnhFpeP8HFQRhTF4iNkHJQRXep9hImDMqJOsY/QcFCGmlT6CAcHZahMmY8QcFCG+tT4CIqDMuJKgY+gODY2btu67Rn/eN3SRff/uJ4yIk38emuunN95tKt1fx4fmUx2wfxZCFCg23h195yavrjeP85thspkG+9UKnlgV1N56Qjug+kp0H1lz/b1+wcpQ3HJZPLeO1fj3N1uh0qnBZsMAhTo1qEVF05YUVs9fITPJrEkfIhf+01Lrhw+KOZiXHkZAhTC3SG3tDz588ZtyWRiff3y732rBiy+Hmx56u7GR8Oai3BuHXqiu7cklRw/NpBTFkon3+5NJcOZCztvOsxCKdAOKbM74mDSiINJIw4mjTiYNOJg0oiDSSMOJo04mDTiYNKIg0kjDiaNOJg04mDSiINJIw4mjTiYNOJg0oiDSXsPAAD//5Va4VYAAAAGSURBVAMAWO9MxNqg3R4AAAAASUVORK5CYII=">
+<style>
+:root{
+  --ink:#0B2A3B;
+  --ink-soft:#33525f;
+  --paper:#FBFAF6;
+  --card:#FFFFFF;
+  --shoal:#DCEBF3;
+  --shoal-deep:#C2DDEA;
+  --buff:#F2E8D2;
+  --magenta:#B12A6E;
+  --slate:#6B808C;
+  --rule:#D3DEE4;
+  --rule-strong:#A9BDC7;
+  --ok:#1E6E52;
+  --warn:#9A5B12;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  /* Option C — heavy grotesque. Arial Black on Mac and Windows, Franklin
+     Gothic Heavy or Segoe UI Black with Office, Helvetica Neue on iOS. */
+  --display:"Arial Black","Franklin Gothic Heavy","Segoe UI Black",
+            "Helvetica Neue",-apple-system,Helvetica,Arial,sans-serif;
+  --r:10px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none !important}
+html,body{margin:0;padding:0}
+body{
+  font-family:var(--sans);
+  background:var(--paper);
+  color:var(--ink);
+  font-size:15px;
+  line-height:1.45;
+  font-variant-numeric:tabular-nums;
+  padding-bottom:env(safe-area-inset-bottom);
+}
+button,input,select{font-family:inherit;font-size:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--magenta);outline-offset:2px}
+
+/* ---------- chrome ---------- */
+.topbar{
+  position:sticky;top:0;z-index:40;
+  background:var(--ink);color:#fff;
+  padding:calc(env(safe-area-inset-top) + 10px) 14px 0;
+}
+.topbar h1{
+  margin:0 0 10px;font-size:16px;font-weight:650;letter-spacing:.14em;
+  text-transform:uppercase;
+}
+.lockwrap,.phrasewrap{
+  position:fixed;inset:0;z-index:200;background:var(--ink);
+  display:flex;align-items:flex-start;justify-content:center;
+  padding:max(6vh,28px) 16px 28px;overflow:auto;
+}
+
+.lockcard{
+  width:100%;max-width:380px;background:var(--card);border-radius:14px;
+  padding:26px 22px 22px;box-shadow:0 18px 50px rgba(0,0,0,.34);
+}
+.lockmark{
+  width:46px;height:46px;margin:0 0 16px;border-radius:9px;background:var(--ink);
+  background-image:url('data:image/svg+xml;utf8,\
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 216 216">\
+<g fill="none" stroke="%23ffffff" stroke-width="11" stroke-linecap="round">\
+<path d="M40 40 108 108M176 176 108 108M176 40 108 108M40 176 108 108"/></g>\
+<circle cx="108" cy="108" r="17" fill="%230B2A3B" stroke="%23ffffff" stroke-width="11"/></svg>');
+  background-size:30px 30px;background-position:center;background-repeat:no-repeat;
+}
+.lockcard h1{
+  margin:0 0 6px;font-family:var(--display);font-weight:900;font-size:19px;
+  letter-spacing:.1em;text-transform:uppercase;line-height:1.2;
+}
+.locksub{margin:0 0 18px;font-size:13.5px;color:var(--slate);line-height:1.55}
+.lf{display:flex;flex-direction:column;gap:4px;margin-bottom:13px}
+.lf label{font-size:11px;font-weight:600;letter-spacing:.06em;
+  color:var(--slate);text-transform:uppercase}
+.lf input{
+  border:1px solid var(--rule-strong);border-radius:8px;padding:12px 11px;
+  background:var(--card);font-size:16px;width:100%;
+}
+.lf input:focus{outline:2px solid var(--magenta);outline-offset:1px}
+.lockerr{
+  margin:0 0 12px;font-size:13px;color:#A32020;background:#FDF0F0;
+  border:1px solid #E6C9C9;border-radius:8px;padding:9px 11px;line-height:1.45;
+}
+.btn.lockgo{width:100%;margin-top:4px}
+.lockalt{display:flex;justify-content:center;margin-top:10px}
+.lockfoot{margin:16px 0 0;font-size:11.5px;color:#9AAAB4;text-align:center;line-height:1.5}
+.phrase{
+  display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:4px;
+}
+.phrase span{
+  background:var(--paper);border:1px solid var(--rule-strong);border-radius:8px;
+  padding:11px 12px;font-size:15.5px;font-weight:600;letter-spacing:.02em;
+}
+.phrase b{color:var(--slate);font-weight:500;font-size:11px;margin-right:6px}
+.phraseack{
+  display:flex;align-items:flex-start;gap:9px;margin:16px 0 14px;
+  font-size:13px;color:var(--ink-soft);line-height:1.45;
+}
+.phraseack input{width:20px;height:20px;flex:none;margin:0}
+.topbar h1.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.topbar h1.brand img{
+  height:26px;width:auto;max-width:84px;object-fit:contain;flex:none;
+  border-radius:3px;background:#fff;padding:2px;
+}
+.btext{display:flex;flex-direction:column;min-width:0;line-height:1.22}
+.savechip{
+  flex:none;margin-left:auto;display:flex;align-items:center;gap:5px;
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);color:#fff;
+  border-radius:20px;padding:5px 10px;font-size:10.5px;font-weight:600;
+  letter-spacing:.04em;text-transform:none;min-height:30px;white-space:nowrap;
+}
+.savechip::before{content:"";width:7px;height:7px;border-radius:50%;background:#4FB286}
+.savechip.risk{background:rgba(177,42,110,.22);border-color:rgba(255,255,255,.3)}
+.savechip.risk::before{background:#FF8BC0}
+@media(max-width:430px){ .savechip{font-size:9.5px;padding:5px 8px;letter-spacing:.02em} }
+
+/* protect-your-data banner */
+.protect{
+  background:#FFF8EC;border:1px solid #E8D5AE;border-left:4px solid var(--warn);
+  border-radius:var(--r);padding:13px 15px;margin-bottom:14px;
+}
+.protect h3{margin:0 0 5px;font-size:14.5px;font-weight:650;color:#6D4E1C}
+.protect p{margin:0 0 11px;font-size:13px;color:#6D4E1C;line-height:1.5}
+.protect .actions{margin:0}
+#titleText{
+  font-family:var(--display);font-weight:900;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+#vesselName{
+  font-size:11.5px;font-weight:400;letter-spacing:.03em;text-transform:none;
+  color:var(--shoal-deep);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+#vesselName:empty{display:none}
+.logoshow{
+  display:flex;align-items:center;gap:12px;margin-bottom:12px;
+  border:1px solid var(--rule);border-radius:8px;padding:10px 12px;background:var(--paper);
+}
+.logoshow img{height:40px;width:auto;max-width:140px;object-fit:contain}
+.logoshow span{font-size:12.5px;color:var(--slate)}
+.topbar h1 span{color:var(--shoal-deep);font-weight:400;letter-spacing:.04em;text-transform:none}
+.tabs{display:flex;gap:2px}
+.tabs button{
+  flex:1;background:transparent;border:0;color:rgba(255,255,255,.62);
+  padding:12px 4px 13px;font-size:13.5px;font-weight:550;min-height:46px;
+  border-bottom:3px solid transparent;
+}
+.tabs button[aria-selected="true"]{color:#fff;border-bottom-color:var(--magenta)}
+
+main{padding:16px 14px 60px;max-width:1180px;margin:0 auto}
+.panel{display:none}
+.panel.on{display:block}
+
+/* ---------- month bar ---------- */
+.monthbar{
+  display:flex;align-items:center;gap:8px;margin-bottom:14px;
+}
+.monthbar .mth{
+  flex:1;text-align:center;font-size:21px;font-weight:680;letter-spacing:-.01em;
+  background:transparent;border:0;color:var(--ink);padding:8px 4px;min-height:44px;
+  border-radius:var(--r);
+}
+.monthbar .mth::after{content:" ▾";font-size:12px;color:var(--slate);font-weight:400}
+.monthbar .mth:active{background:var(--shoal)}
+.nav{
+  width:40px;height:40px;border:1px solid var(--rule-strong);background:var(--card);
+  border-radius:var(--r);font-size:17px;line-height:1;color:var(--ink);
+}
+.nav:active{background:var(--shoal)}
+
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.btn{
+  border:1px solid var(--ink);background:var(--ink);color:#fff;
+  padding:12px 16px;border-radius:var(--r);font-weight:600;font-size:14px;min-height:44px;
+}
+.btn.ghost{background:var(--card);color:var(--ink);border-color:var(--rule-strong);font-weight:550}
+.btn.quiet{background:transparent;border-color:var(--rule);color:var(--ink-soft);font-weight:500}
+.btn:active{transform:translateY(1px)}
+
+/* ---------- calendar ---------- */
+.cal{
+  background:var(--card);border:1px solid var(--rule-strong);border-radius:var(--r);
+  overflow:hidden;
+}
+.calhead,.calrow{display:grid;grid-template-columns:repeat(7,1fr)}
+.calhead div{
+  padding:7px 2px;text-align:center;font-size:10.5px;font-weight:650;
+  letter-spacing:.09em;color:var(--slate);background:var(--paper);
+  border-bottom:1px solid var(--rule-strong);
+}
+.calhead div.we{color:var(--ink);background:var(--shoal)}
+.cell{
+  border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);
+  min-height:74px;padding:5px 4px 6px;position:relative;
+  display:flex;flex-direction:column;background:var(--card);
+  text-align:left;width:100%;font:inherit;
+}
+.cell:nth-child(7n){border-right:0}
+.cell.we{background:var(--shoal)}
+.cell.spill{background:var(--buff)}
+.cell.blank{background:repeating-linear-gradient(135deg,var(--paper),var(--paper) 5px,#F2F0EA 5px,#F2F0EA 10px);cursor:default}
+.cell .dnum{font-size:11.5px;font-weight:650;color:var(--slate)}
+.cell.today .dnum{
+  color:#fff;background:var(--magenta);border-radius:50%;
+  width:19px;height:19px;display:grid;place-items:center;margin:-1px 0 -1px -1px;
+}
+.cell .who{
+  margin-top:auto;font-size:12.5px;font-weight:650;letter-spacing:.04em;
+  text-transform:uppercase;line-height:1.2;display:block;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.cell.spill .who{color:var(--ink-soft);font-weight:550}
+.cell .empty{margin-top:auto;font-size:12.5px;color:#B9C6CD}
+.cell .dept{position:absolute;left:0;bottom:0;height:3px;width:100%}
+.cell .dept.Deck{background:var(--ink)}
+.cell .dept.Interior{background:var(--magenta)}
+.cell .pin{position:absolute;top:6px;right:5px;width:6px;height:6px;border-radius:50%;
+  background:var(--magenta)}
+.cell.vessel{background:#EFECE4}
+.cell.vessel.we{background:#E7E6DE}
+.cell .vlabel{
+  margin-top:auto;font-size:9.5px;font-weight:600;letter-spacing:.02em;
+  color:var(--slate);text-transform:uppercase;line-height:1.15;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;
+}
+
+.legend{
+  display:flex;gap:14px;flex-wrap:wrap;align-items:center;
+  margin:10px 2px 0;font-size:12px;color:var(--slate);
+}
+.legend i{display:inline-block;width:16px;height:3px;vertical-align:middle;margin-right:5px}
+
+/* ---------- tally ---------- */
+.tally{
+  margin-top:20px;background:var(--card);border:1px solid var(--rule-strong);
+  border-radius:var(--r);overflow:hidden;
+}
+.tally h2 .cols{
+  float:right;font-size:10.5px;font-weight:500;letter-spacing:.02em;
+  text-transform:none;color:#9AAAB4;
+}
+.pill.last{background:transparent;border-style:dashed;color:var(--ink-soft)}
+.tally h2,.warn h2{
+  margin:0;padding:11px 14px;font-size:12px;font-weight:650;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--slate);border-bottom:1px solid var(--rule);
+  background:var(--paper);
+}
+.trow{
+  display:flex;justify-content:space-between;align-items:center;gap:10px;
+  padding:9px 14px;border-bottom:1px solid var(--rule);font-size:14px;
+}
+.trow:last-child{border-bottom:0}
+.trow .nm{font-weight:550}
+.trow .off{color:var(--slate);font-weight:400}
+.trow .ct{display:flex;gap:6px;align-items:center}
+.pill{
+  min-width:24px;text-align:center;padding:2px 7px;border-radius:20px;
+  font-size:12.5px;font-weight:650;background:var(--paper);border:1px solid var(--rule-strong);
+}
+.pill.w{background:var(--shoal);border-color:var(--shoal-deep)}
+.pill.zero{color:#B9C6CD;background:transparent;border-style:dashed}
+
+.warn{margin-top:16px;background:#FFF8EC;border:1px solid #E8D5AE;border-radius:var(--r);overflow:hidden}
+.warn h2{background:#FBF1DE;color:var(--warn);border-bottom-color:#E8D5AE}
+.warn ul{margin:0;padding:10px 14px 12px 30px;font-size:13.5px;color:#6D4E1C}
+.warn li{margin:4px 0}
+
+/* ---------- crew ---------- */
+.crewcard{
+  background:var(--card);border:1px solid var(--rule-strong);border-radius:var(--r);
+  padding:4px 13px;margin-bottom:9px;
+}
+.crewcard.open{padding:10px 13px 13px}
+.crewcard.off{background:#F6F6F4;border-style:dashed}
+.crewtop{display:flex;align-items:center;gap:10px}
+.crewtop .grab2{
+  flex:1;display:flex;align-items:center;gap:9px;background:transparent;border:0;
+  padding:4px 0;text-align:left;min-height:44px;
+}
+.crewtop .chev{color:var(--slate);font-size:12px;transition:transform .15s;flex:none;width:14px}
+.crewcard.open .chev{transform:rotate(90deg)}
+.crewtop .nm{
+  flex:1;font-size:16px;font-weight:650;min-width:0;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.crewcard .fields[hidden]{display:none}
+/* undo */
+.btn.undo{background:var(--magenta);border-color:var(--magenta);color:#fff}
+.btn[disabled]{opacity:.42;pointer-events:none}
+
+/* first-run prompt */
+.start{
+  background:var(--card);border:1px solid var(--rule-strong);border-left:4px solid var(--magenta);
+  border-radius:var(--r);padding:15px 16px;margin-bottom:14px;
+}
+.start h3{margin:0 0 5px;font-size:15.5px;font-weight:650}
+.start p{margin:0 0 13px;font-size:13.5px;color:var(--slate);line-height:1.5}
+
+/* who's on — crew focus */
+.focus{
+  background:var(--ink);color:#fff;border-radius:var(--r);padding:13px 15px;margin-bottom:14px;
+}
+.focus .ftop{display:flex;align-items:baseline;gap:10px}
+.focus h3{margin:0;font-size:16px;font-weight:650;flex:1}
+.focus .fclose{
+  background:transparent;border:1px solid rgba(255,255,255,.35);color:#fff;
+  border-radius:20px;padding:5px 12px;font-size:12.5px;min-height:34px;
+}
+.focus .fdates{margin:9px 0 0;font-size:13.5px;line-height:1.75;color:var(--shoal-deep)}
+.focus .fdates b{color:#fff;font-weight:600}
+.cal.focused .cell:not(.hit){opacity:.3}
+.cal.focused .cell.hit{box-shadow:inset 0 0 0 2px var(--magenta)}
+.trow{cursor:pointer}
+.trow.picked{background:var(--shoal)}
+
+/* why this month */
+.why{background:var(--card);border:1px solid var(--rule-strong);border-radius:var(--r);
+  margin-top:16px;overflow:hidden}
+.why summary{
+  padding:11px 14px;font-size:12px;font-weight:650;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--slate);background:var(--paper);cursor:pointer;list-style:none;min-height:44px;
+  display:flex;align-items:center;
+}
+.why summary::-webkit-details-marker{display:none}
+.why summary::after{content:"▾";margin-left:auto;font-size:11px}
+.why[open] summary::after{content:"▴"}
+.why ul{margin:0;padding:11px 14px 13px 30px;font-size:13.5px;line-height:1.6;color:var(--ink-soft)}
+.why li{margin:5px 0}
+
+/* stale months */
+.stale{background:#EEF4F8;border:1px solid var(--shoal-deep);border-radius:var(--r);
+  padding:13px 15px;margin-top:16px}
+.stale p{margin:0 0 11px;font-size:13.5px;color:var(--ink-soft);line-height:1.5}
+
+/* month picker + print range sheets */
+.yrow{display:flex;align-items:center;gap:10px;padding:4px 18px 10px}
+.yrow span{flex:1;text-align:center;font-size:17px;font-weight:650}
+.mgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:0 18px 14px}
+.mgrid button{
+  padding:13px 4px;border:1px solid var(--rule-strong);background:var(--card);
+  border-radius:8px;font-size:14px;font-weight:550;min-height:48px;
+}
+.mgrid button[aria-current="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.mgrid button.has{border-color:var(--shoal-deep);background:var(--shoal)}
+.mgrid button[aria-current="true"].has{background:var(--ink)}
+.sheetfoot{padding:0 18px 8px}
+.sheetfoot .btn{width:100%}
+
+.sw{position:relative;width:48px;height:28px;flex:none}
+.sw input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.sw span{
+  position:absolute;inset:0;background:#CBD5DA;border-radius:28px;transition:background .15s;
+  pointer-events:none;
+}
+.sw span::after{
+  content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;background:#fff;
+  border-radius:50%;transition:transform .15s;box-shadow:0 1px 3px rgba(0,0,0,.25);
+}
+.sw input:checked + span{background:var(--ok)}
+.sw input:checked + span::after{transform:translateX(20px)}
+.sw input:focus-visible + span{outline:2px solid var(--magenta);outline-offset:2px}
+
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}
+.f{display:flex;flex-direction:column;gap:3px}
+.f.wide{grid-column:1/-1}
+.f .hint{margin-top:1px}
+.f label{font-size:11px;font-weight:600;letter-spacing:.06em;color:var(--slate);text-transform:uppercase}
+.f input,.f select{
+  border:1px solid var(--rule-strong);border-radius:8px;padding:9px 10px;background:var(--card);
+  width:100%;min-width:0;
+}
+.f .hint{font-size:11.5px;color:var(--slate);line-height:1.35}
+.crewfoot{display:flex;justify-content:flex-end;gap:8px;margin-top:10px}
+.btn.danger{color:#A32020;border-color:#E6C9C9}
+.arch{
+  margin-top:14px;background:var(--card);border:1px solid var(--rule-strong);
+  border-radius:var(--r);overflow:hidden;
+}
+.arch summary{
+  padding:12px 14px;font-size:12px;font-weight:650;letter-spacing:.09em;text-transform:uppercase;
+  color:var(--slate);background:var(--paper);cursor:pointer;list-style:none;min-height:44px;
+  display:flex;align-items:center;
+}
+.arch summary::-webkit-details-marker{display:none}
+.arch summary::after{content:"▾";margin-left:auto;font-size:11px}
+.arch[open] summary::after{content:"▴"}
+.archnote{margin:0;padding:10px 14px 4px;font-size:12.5px;color:var(--slate);line-height:1.5}
+.archrow{
+  display:flex;align-items:center;gap:10px;padding:8px 14px;
+  border-top:1px solid var(--rule);font-size:15px;
+}
+.archrow span:first-child{flex:1;color:var(--ink-soft)}
+.archbtns{display:flex;gap:6px}
+.archbtns .btn{padding:8px 11px;min-height:40px;font-size:13px}
+
+/* ---------- settings ---------- */
+.set{background:var(--card);border:1px solid var(--rule-strong);border-radius:var(--r);padding:14px;margin-bottom:12px}
+.set h3{margin:0 0 4px;font-size:15px;font-weight:650}
+.sstate{font-size:13px;line-height:1.55;margin:0 0 12px}
+.sstate p{margin:0 0 8px;color:var(--slate)}
+.sstate .good{color:var(--ok);font-weight:600}
+.sstate .risk{color:var(--warn);font-weight:600}
+.sstate ul{margin:6px 0 0;padding-left:18px;color:var(--slate)}
+.sstate li{margin:3px 0}
+.set p{margin:0 0 12px;font-size:13px;color:var(--slate);line-height:1.5}
+.seg{display:flex;border:1px solid var(--rule-strong);border-radius:8px;overflow:hidden}
+.seg button{flex:1;background:var(--card);border:0;padding:10px 6px;font-size:13.5px;font-weight:550}
+.seg button+button{border-left:1px solid var(--rule-strong)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:#fff}
+
+.empty-state{
+  text-align:center;padding:44px 20px;color:var(--slate);
+  border:1px dashed var(--rule-strong);border-radius:var(--r);background:var(--card);
+}
+.empty-state p{margin:0 0 16px;font-size:14px}
+
+.toast{
+  position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(90px);
+  background:var(--ink);color:#fff;padding:11px 18px;border-radius:24px;font-size:13.5px;
+  font-weight:550;z-index:90;transition:transform .22s ease;box-shadow:0 6px 20px rgba(11,42,59,.3);
+  max-width:90vw;text-align:center;
+}
+.toast.up{transform:translateX(-50%) translateY(0)}
+
+/* ---------- assign sheet ---------- */
+.sheet{position:fixed;inset:0;z-index:70;display:none}
+.sheet.on{display:block}
+.sheet .scrim{position:absolute;inset:0;background:rgba(11,42,59,.42)}
+.sheet .box{
+  position:absolute;left:0;right:0;bottom:0;background:var(--card);
+  border-radius:16px 16px 0 0;max-height:82vh;overflow:auto;
+  padding:6px 0 calc(env(safe-area-inset-bottom) + 12px);
+}
+@media(min-width:620px){
+  .sheet .box{left:50%;bottom:auto;top:50%;transform:translate(-50%,-50%);
+    width:420px;border-radius:14px;max-height:78vh}
+}
+.sheet .grab{width:38px;height:4px;background:var(--rule-strong);border-radius:4px;margin:8px auto 4px}
+.sheet h3{margin:8px 18px 2px;font-size:17px;font-weight:650}
+.sheet .sub{margin:0 18px 10px;font-size:13px;color:var(--slate)}
+.opt{
+  display:flex;align-items:center;gap:10px;width:100%;text-align:left;
+  background:transparent;border:0;border-top:1px solid var(--rule);padding:14px 18px;font-size:15px;min-height:52px;
+}
+.opt:active{background:var(--shoal)}
+.opt .tag{margin-left:auto;font-size:11px;color:var(--slate);text-align:right;padding-left:10px}
+.optgroup{
+  padding:12px 18px 4px;font-size:11px;letter-spacing:.09em;text-transform:uppercase;
+  color:var(--slate);font-weight:650;
+}
+.opt.vopt{font-weight:600}
+.opt .tag.close{color:var(--warn);font-weight:600}
+.opt.sel{font-weight:650;color:var(--magenta)}
+.opt.no{color:var(--slate)}
+
+/* ---------- print ---------- */
+#sheetview{display:none}
+@media print{
+  /* Reproduces the Word sheet: A4 landscape, 0.5in margins.
+     Navy #1F3864 title band, grey #595959 rule, 7-column grid.
+     Measured from the sample PDF — see the comments for the source values. */
+  /* Zero page margin so the browser prints no header or footer of its own —
+     no file name, no rota name, no date, no URL. The 36pt margin the sheet
+     needs is carried as padding on the sheet itself instead. */
+  @page{size:A4 landscape;margin:0}
+  body{background:#fff}
+  .topbar,main,.toast,.sheet{display:none !important}
+  #sheetview{display:block}
+
+  .psheet{
+    font-family:Corbel,Candara,"Segoe UI",Calibri,"Lucida Grande",sans-serif;
+    color:#000;-webkit-print-color-adjust:exact;print-color-adjust:exact;
+    box-sizing:border-box;padding:36pt;
+  }
+  .psheet + .psheet{break-before:page;page-break-before:always}
+  .pband{                       /* navy block, 111.3pt tall in the sample */
+    background:#1F3864;height:111.3pt;box-sizing:border-box;
+    padding:0 0 0 35.9pt;display:flex;align-items:center;
+    font-family:var(--display);
+    font-weight:900;text-transform:uppercase;
+    color:#fff;line-height:1;white-space:nowrap;
+  }
+  /* month and year set at the same size; tracking lives here so the em
+     resolves against 40pt rather than the inherited body size */
+  .pband .pm{font-size:40pt;letter-spacing:.16em}
+  .pband .py{font-size:40pt;letter-spacing:.16em;margin-left:.3em}
+  .prule{background:#595959;height:26.6pt;margin-top:2.2pt}
+
+  table.pcal{
+    width:100%;border-collapse:collapse;table-layout:fixed;margin-top:2.2pt;
+  }
+  table.pcal th{
+    background:#D9D9D9;color:#595959;font-weight:400;font-size:11pt;
+    height:16.6pt;line-height:16.6pt;padding:0;
+    border:.75pt solid #BFBFBF;
+  }
+  table.pcal td{
+    /* Height is set per sheet so every week row is the same depth and the
+       grid still ends where the Word original does. */
+    border:.75pt solid #BFBFBF;vertical-align:top;padding:3.8pt 5pt 0;
+  }
+  .pd{text-align:right;font-size:11pt;font-weight:700;color:#595959;line-height:1}
+  .pn.pv{font-weight:400;color:#595959;letter-spacing:.06em}
+  .pn{
+    text-align:center;font-weight:700;color:#000;text-transform:uppercase;
+    margin-top:4.4pt;line-height:1.1;white-space:nowrap;overflow:hidden;
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="lockwrap" id="lockwrap" hidden>
+  <div class="lockcard">
+    <div class="lockmark" aria-hidden="true"></div>
+    <h1 id="lockTitle">Watch Rota</h1>
+    <p class="locksub" id="lockSub"></p>
+    <form id="lockForm" autocomplete="on">
+      <div class="lf" id="fUser">
+        <label for="luser">Username</label>
+        <input id="luser" type="text" autocapitalize="none" autocorrect="off"
+               autocomplete="username" spellcheck="false">
+      </div>
+      <div class="lf" id="fPass">
+        <label for="lpass" id="lpassLabel">Password</label>
+        <input id="lpass" type="password" autocomplete="current-password">
+      </div>
+      <div class="lf" id="fPass2" hidden>
+        <label for="lpass2">Confirm password</label>
+        <input id="lpass2" type="password" autocomplete="new-password">
+      </div>
+      <div class="lf" id="fPhrase" hidden>
+        <label for="lphrase">Recovery phrase</label>
+        <input id="lphrase" type="text" autocapitalize="none" autocorrect="off"
+               spellcheck="false" placeholder="six words, spaces between">
+      </div>
+      <p class="lockerr" id="lockErr" hidden></p>
+      <button class="btn lockgo" id="lockGo" type="submit">Unlock</button>
+    </form>
+    <div class="lockalt">
+      <button class="btn quiet" id="lockForgot" type="button">Forgot password</button>
+      <button class="btn quiet" id="lockBack" type="button" hidden>Back to sign in</button>
+    </div>
+    <p class="lockfoot" id="lockFoot"></p>
+  </div>
+</div>
+
+<div class="phrasewrap" id="phrasewrap" hidden>
+  <div class="lockcard">
+    <h1>Save your recovery phrase</h1>
+    <p class="locksub">These six words are the only way back in if you forget your
+       password. Write them down now — they are not shown again, and nobody can
+       recover them for you.</p>
+    <div class="phrase" id="phraseOut"></div>
+    <div class="actions" style="margin:14px 0 0">
+      <button class="btn ghost" id="phraseCopy" type="button">Copy</button>
+      <button class="btn ghost" id="phraseSave" type="button">Download it</button>
+    </div>
+    <label class="phraseack">
+      <input type="checkbox" id="phraseAck"> I have written these words down somewhere safe
+    </label>
+    <button class="btn lockgo" id="phraseDone" type="button" disabled>Open the rota</button>
+  </div>
+</div>
+
+<div class="topbar">
+  <h1 class="brand">
+    <img id="logoImg" alt="" hidden>
+    <span class="btext">
+      <span id="titleText">Watch Rota</span>
+      <span id="vesselName"></span>
+    </span>
+    <button class="savechip" id="savechip" type="button"></button>
+  </h1>
+  <div class="tabs" role="tablist">
+    <button role="tab" aria-selected="true" data-tab="rota">Rota</button>
+    <button role="tab" aria-selected="false" data-tab="crew">Crew</button>
+    <button role="tab" aria-selected="false" data-tab="settings">Settings</button>
+  </div>
+</div>
+
+<main>
+  <!-- ROTA -->
+  <section class="panel on" id="p-rota">
+    <div class="monthbar">
+      <button class="nav" id="prev" aria-label="Previous month">‹</button>
+      <button class="mth" id="mlabel" aria-label="Choose a month"></button>
+      <button class="nav" id="next" aria-label="Next month">›</button>
+    </div>
+
+    <div class="actions">
+      <button class="btn" id="gen">Fill this month</button>
+      <button class="btn ghost" id="pdf">Save as PDF</button>
+      <button class="btn quiet" id="clr">Clear month</button>
+      <button class="btn undo" id="undo" hidden></button>
+    </div>
+
+    <div id="protectwrap"></div>
+    <div id="startwrap"></div>
+    <div id="focuswrap"></div>
+    <div id="calwrap"></div>
+
+    <div class="legend">
+      <span><i style="background:var(--ink)"></i>Deck</span>
+      <span><i style="background:var(--magenta)"></i>Interior</span>
+      <span><i style="background:var(--buff);height:11px;border:1px solid var(--rule-strong)"></i>Other month</span>
+      <span><i style="background:#EFECE4;height:11px;border:1px solid var(--rule-strong)"></i>No watch</span>
+      <span><i style="background:var(--magenta);width:7px;height:7px;border-radius:50%"></i>Set by hand</span>
+      <span>Tap any day to change it</span>
+    </div>
+
+    <div id="warnwrap"></div>
+    <div id="stalewrap"></div>
+    <div id="whywrap"></div>
+    <div id="tallywrap"></div>
+  </section>
+
+  <!-- CREW -->
+  <section class="panel" id="p-crew">
+    <div id="protectwrap2"></div>
+    <div class="actions">
+      <button class="btn" id="addcrew">Add crew member</button>
+      <button class="btn quiet" id="sortname">Sort by name</button>
+      <button class="btn quiet" id="sortrank">Sort by rank</button>
+    </div>
+    <div id="crewlist"></div>
+  </section>
+
+  <!-- SETTINGS -->
+  <section class="panel" id="p-settings">
+    <div class="set" id="storeCard">
+      <h3>Where this is saved</h3>
+      <div id="storeState"></div>
+      <div class="actions" style="margin:0">
+        <button class="btn" id="bindfile" hidden>Keep it in a file</button>
+        <button class="btn" id="grantfile" hidden>Reconnect the file</button>
+        <button class="btn ghost" id="openfile" hidden>Open a rota file</button>
+      </div>
+    </div>
+
+    <div class="set" id="signinCard">
+      <h3>Sign in</h3>
+      <p>A username and password are needed to open this rota on this device. They
+         are kept here only — never inside a backup file, so a backup you send on
+         carries the rota and nothing else.</p>
+      <div id="signinState"></div>
+      <div class="actions" style="margin:0">
+        <button class="btn ghost" id="chgPass">Change password</button>
+        <button class="btn ghost" id="newPhrase">New recovery phrase</button>
+        <button class="btn quiet" id="signOut">Lock it now</button>
+      </div>
+    </div>
+
+    <div class="set" id="backupCard">
+      <h3>Backup file</h3>
+      <p>One file holding every crew member, their ranks and dates, and every month you
+         have built. Keep one somewhere safe — it is what gets you back if a laptop dies
+         or a browser clears itself.</p>
+      <div id="backupState"></div>
+      <div class="actions" style="margin:0">
+        <button class="btn" id="exp">Download a backup</button>
+        <button class="btn ghost" id="imp">Load a backup</button>
+        <input type="file" id="impfile" accept="application/json" hidden>
+      </div>
+    </div>
+
+    <div class="set">
+      <h3>Rota name</h3>
+      <p>What this rota is called, shown at the top of every screen.</p>
+      <div class="f"><input id="setTitle" placeholder="Watch Rota" maxlength="40"></div>
+    </div>
+
+    <div class="set">
+      <h3>Logo</h3>
+      <p>Sits before the name in the header. Any image file — it gets scaled down and kept in this browser alongside everything else.</p>
+      <div id="logoPreview"></div>
+      <div class="actions" style="margin:0">
+        <button class="btn ghost" id="logoPick">Choose an image</button>
+        <button class="btn quiet" id="logoClear" hidden>Remove logo</button>
+        <input type="file" id="logoFile" accept="image/*" hidden>
+      </div>
+    </div>
+
+    <div class="set">
+      <h3>Vessel name</h3>
+      <p>Shown in the app header. The printed sheet carries the month only, as yours does.</p>
+      <div class="f"><input id="setVessel" placeholder="optional"></div>
+    </div>
+
+    <div class="set">
+      <h3>Week starts on</h3>
+      <p>Monday matches your brief. Sunday matches the layout of the sheet you've been using.</p>
+      <div class="seg" id="segWeek">
+        <button data-v="1">Monday</button><button data-v="0">Sunday</button>
+      </div>
+    </div>
+
+    <div class="set">
+      <h3>Days from the previous month</h3>
+      <p>How many spill-over days at the start of the grid keep their name. Days beyond this stay blank so the grid shape holds.</p>
+      <div class="seg" id="segBefore">
+        <button data-v="0">None</button><button data-v="1">1</button>
+        <button data-v="2">2</button><button data-v="3">3</button>
+      </div>
+    </div>
+
+    <div class="set">
+      <h3>Days from the next month</h3>
+      <p>The same for the end of the grid. Your Word sheet leaves these blank.</p>
+      <div class="seg" id="segAfter">
+        <button data-v="0">None</button><button data-v="1">1</button>
+        <button data-v="2">2</button><button data-v="3">3</button>
+      </div>
+    </div>
+
+    <div class="set">
+      <h3>Weekend department lean</h3>
+      <p>Alternate the weekends: Deck on Saturday and Interior on Sunday, then Interior on Saturday and Deck on Sunday the weekend after, right through the month and into the next. Fairness always wins — this only breaks ties.</p>
+      <div class="seg" id="segLean">
+        <button data-v="1">On</button><button data-v="0">Off</button>
+      </div>
+    </div>
+
+    <div class="set">
+      <h3>Rest between watches</h3>
+      <p>Nobody is given two watches inside six days of each other, and never two days
+         running. This one is absolute — the rota leaves a day empty and tells you
+         rather than break it. Filling every day of a month under that gap takes about
+         ten crew aboard; below that some days come back for you to place by hand.</p>
+    </div>
+
+    <div class="set">
+      <h3>Weekend counters</h3>
+      <p>Nobody gets a second weekend until every embarked crew member has had one. When a month does need someone to take two, it goes to whoever carried the lighter weekend load last month. Resetting starts the cycle again from zero for everybody.</p>
+      <div class="actions" style="margin:0">
+        <button class="btn ghost" id="resetwk">Reset weekend cycle</button>
+      </div>
+      <div id="wkcounts" style="margin-top:12px;font-size:13px;color:var(--slate);line-height:1.7"></div>
+    </div>
+  </section>
+</main>
+
+<!-- print-only sheet -->
+<div id="sheetview"></div>
+
+<!-- month picker -->
+<div class="sheet" id="mpick">
+  <div class="scrim" data-close></div>
+  <div class="box" role="dialog" aria-modal="true" aria-label="Choose a month">
+    <div class="grab"></div>
+    <div class="yrow">
+      <button class="nav" id="yprev" aria-label="Previous year">‹</button>
+      <span id="ylabel"></span>
+      <button class="nav" id="ynext" aria-label="Next year">›</button>
+    </div>
+    <div class="mgrid" id="mgrid"></div>
+    <div class="sheetfoot"><button class="btn ghost" id="gotoday">Back to this month</button></div>
+  </div>
+</div>
+
+<!-- print range -->
+<div class="sheet" id="prange">
+  <div class="scrim" data-close></div>
+  <div class="box" role="dialog" aria-modal="true" aria-label="Save as PDF">
+    <div class="grab"></div>
+    <h3>Save as PDF</h3>
+    <p class="sub" id="prangeSub"></p>
+    <div id="prangeOpts"></div>
+  </div>
+</div>
+
+<!-- change password -->
+<div class="sheet" id="cpass">
+  <div class="scrim" data-close></div>
+  <div class="box" role="dialog" aria-modal="true" aria-labelledby="cpTitle">
+    <div class="grab"></div>
+    <h3 id="cpTitle">Change password</h3>
+    <p class="sub">Your current password, then the new one.</p>
+    <div style="padding:0 18px 4px">
+      <div class="lf"><label for="cpOld">Current password</label>
+        <input id="cpOld" type="password" autocomplete="current-password"></div>
+      <div class="lf"><label for="cpNew">New password</label>
+        <input id="cpNew" type="password" autocomplete="new-password"></div>
+      <div class="lf"><label for="cpNew2">Confirm new password</label>
+        <input id="cpNew2" type="password" autocomplete="new-password"></div>
+      <p class="lockerr" id="cpErr" hidden></p>
+      <div class="actions" style="margin:0 0 14px">
+        <button class="btn" id="cpGo">Change it</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- assign sheet -->
+<div class="sheet" id="assign">
+  <div class="scrim" data-close></div>
+  <div class="box" role="dialog" aria-modal="true" aria-labelledby="asgTitle">
+    <div class="grab"></div>
+    <h3 id="asgTitle"></h3>
+    <p class="sub" id="asgSub"></p>
+    <div id="asgOpts"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+/* =========================================================================
+   Crew Watch Rota — single file, offline, data stays in this browser.
+   ========================================================================= */
+const DAY = 86400000;
+const STORE = 'crewWatchRota.v1';
+// Bumped whenever the watch rules change. A backup written before the current
+// version has its crew brought across and everything else started fresh,
+// because months and settings built under the old rules no longer hold.
+const APP_VERSION = 3;
+const BUILD = '4';
+const BUILD_DATE = 'November 2026';
+// Days the vessel is not running a watch at all. They hold no crew and are
+// skipped when a month is filled — the rotation simply picks up the next day.
+const VESSEL_DAYS = [
+  {id:'boss',     label:'Boss On'},
+  {id:'underway', label:'Underway'},
+  {id:'anchor',   label:'At Anchor'}
+];
+function vesselLabel(id){ const v=VESSEL_DAYS.find(x=>x.id===id); return v?v.label:''; }
+const DOW_LONG = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const DOW_SHORT = ['SUN','MON','TUE','WED','THU','FRI','SAT'];
+const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+const MONTHS_SH = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sept','Oct','Nov','Dec'];
+// Seniority order, most senior first. Used for the rank picker and rank sort.
+const RANKS = ['Chief Officer','Chief Stew','Second Officer','Second Stew',
+  'Lead Deck','Deckhand','Stewardess','Head Chef','Sous Chef'];
+// Filling in the department for the ranks where it isn't a judgement call.
+const RANK_DEPT = {
+  'Chief Officer':'Deck','Second Officer':'Deck','Lead Deck':'Deck','Deckhand':'Deck',
+  'Chief Stew':'Interior','Second Stew':'Interior','Stewardess':'Interior'
+};
+function rankOrder(c){
+  const i = RANKS.indexOf(c.rank||'');
+  return i === -1 ? 99 : i;
+}
+
+/* ---------- state ---------- */
+let S = {
+  status:{},          // "YYYY-MM-DD" -> boss | underway | anchor
+  carried:{},         // first days of the next month, placed by this month's fill
+  title:'Watch Rota',
+  logo:'',            // scaled-down data URI, kept with everything else
+  vessel:'',
+  crew:[],
+  assignments:{},   // "YYYY-MM-DD" -> crewId
+  pinned:{},        // "YYYY-MM-DD" -> true  (manual, survives regeneration)
+  settings:{ weekStart:1, spillBefore:2, spillAfter:2, lean:1 }
+};
+let view = new Date();
+view.setDate(1);
+const expanded = new Set();
+let archOpen = false;
+let undoSnap = null;          // one step back, nothing deeper
+let focusId = null;           // crew member whose days are picked out
+let staleList = [];           // months built before the one just refilled
+let pickY = null;             // year shown in the month picker
+
+function pushUndo(what){
+  undoSnap = { what, a: JSON.stringify(S.assignments), p: JSON.stringify(S.pinned),
+               v: JSON.stringify(S.status||{}), c: JSON.stringify(S.carried||{}) };
+  renderUndo();
+}
+function pruneOrphans(){
+  let n=0;
+  if(!S.carried||typeof S.carried!=='object') S.carried={};
+  Object.keys(S.assignments).forEach(k=>{
+    if(!crewById(S.assignments[k])){
+      delete S.assignments[k]; delete S.pinned[k]; delete S.carried[k]; n++; }
+  });
+  Object.keys(S.pinned).forEach(k=>{ if(!S.assignments[k]){ delete S.pinned[k]; n++; } });
+  Object.keys(S.carried).forEach(k=>{ if(!S.assignments[k]){ delete S.carried[k]; n++; } });
+  return n;
+}
+function doUndo(){
+  if(!undoSnap) return;
+  S.assignments = JSON.parse(undoSnap.a);
+  S.pinned = JSON.parse(undoSnap.p);
+  S.status = JSON.parse(undoSnap.v||'{}');
+  S.carried = JSON.parse(undoSnap.c||'{}');
+  pruneOrphans();
+  const what = undoSnap.what;
+  undoSnap = null; staleList = [];
+  save(); renderRota();
+  toast('Put back: ' + what);
+}
+function renderUndo(){
+  const b = document.getElementById('undo');
+  if(!b) return;
+  b.hidden = !undoSnap;
+  if(undoSnap) b.textContent = 'Undo ' + undoSnap.what;
+}
+
+function load(){
+  try{
+    const raw = localStorage.getItem(STORE);
+    if(raw){
+      const d = JSON.parse(raw);
+      S = Object.assign(S, d);
+      if(typeof S.title!=='string'||!S.title.trim()) S.title='Watch Rota';
+      if(typeof S.logo!=='string'||!/^data:image\//.test(S.logo)) S.logo='';
+      S.settings = Object.assign({weekStart:1,spillBefore:2,spillAfter:2,lean:1}, d.settings||{});
+      if(d.settings && d.settings.spill!==undefined && d.settings.spillBefore===undefined){
+        S.settings.spillBefore = S.settings.spillAfter = d.settings.spill;
+      }
+      delete S.settings.spill;
+      S.crew = (d.crew||[]).map(c=>{
+        const x=Object.assign({seedWeekend:0,seedTotal:0,rank:'',from:'',to:'',archived:false},c);
+        delete x.partner;
+        return x;
+      });
+      S.pinned = d.pinned || {};
+      S.status = d.status || {};
+      S.carried = d.carried || {};
+    }
+  }catch(e){
+    // A half-written or damaged record must never be silently overwritten by
+    // the next save. Put it aside so it can still be rescued.
+    console.warn('Could not read saved data', e);
+    try{
+      const raw=localStorage.getItem(STORE);
+      if(raw){ localStorage.setItem(STORE+'.damaged.'+Date.now(), raw); rescued=true; }
+    }catch(e2){}
+  }
+  pruneOrphans();
+}
+let rescued=false;
+let lastSaveOk=true, lastWrite=0, protectHidden=false;
+
+function save(){
+  try{
+    S.appVersion=APP_VERSION;
+    localStorage.setItem(STORE, JSON.stringify(S));
+    lastSaveOk=true; lastWrite=Date.now();
+  }catch(e){
+    lastSaveOk=false;
+    toast("Couldn't save — browser storage is full or blocked");
+  }
+  queueFileWrite();
+  renderStorage();
+  renderSaveChip();
+  renderProtect();
+}
+
+/* =========================================================================
+   Keeping the rota for good
+   -------------------------------------------------------------------------
+   The browser's own storage is a cache, not a filing cabinet: Safari and
+   every browser on iPhone wipe it after about a week of not opening the app,
+   and "clear browsing data" takes it anywhere. So the rota is also written
+   straight to a real file the user picks, every time it changes.
+   ========================================================================= */
+let fileHandle=null, fileTimer=null, fileState='none';
+
+function canBindFile(){ return typeof window.showSaveFilePicker==='function'; }
+
+function idb(){
+  return new Promise((res,rej)=>{
+    const r=indexedDB.open('crewWatchRotaFile',1);
+    r.onupgradeneeded=()=>r.result.createObjectStore('h');
+    r.onsuccess=()=>res(r.result);
+    r.onerror=()=>rej(r.error);
+  });
+}
+async function idbPut(v){
+  try{ const db=await idb(); const t=db.transaction('h','readwrite');
+    t.objectStore('h').put(v,'file'); }catch(e){}
+}
+async function idbGet(){
+  try{
+    const db=await idb();
+    return await new Promise(res=>{
+      const q=db.transaction('h','readonly').objectStore('h').get('file');
+      q.onsuccess=()=>res(q.result||null); q.onerror=()=>res(null);
+    });
+  }catch(e){ return null; }
+}
+
+function queueFileWrite(){
+  if(!fileHandle) return;
+  clearTimeout(fileTimer);
+  fileTimer=setTimeout(writeFile,1200);
+}
+async function writeFile(){
+  if(!fileHandle) return;
+  try{
+    const w=await fileHandle.createWritable();
+    await w.write(JSON.stringify(S,null,2));
+    await w.close();
+    fileState='linked'; lastWrite=Date.now();
+  }catch(e){
+    fileState='blocked';
+  }
+  renderStorage();
+}
+
+async function bindNewFile(){
+  try{
+    fileHandle=await window.showSaveFilePicker({
+      suggestedName:((S.title||'watch-rota').toLowerCase().replace(/[^a-z0-9]+/g,'-'))+'.json',
+      types:[{description:'Watch rota',accept:{'application/json':['.json']}}]
+    });
+    await idbPut(fileHandle);
+    await writeFile();
+    toast('Linked. Every change now writes to that file.');
+  }catch(e){ /* the picker was dismissed */ }
+}
+
+async function openRotaFile(){
+  try{
+    const [h]=await window.showOpenFilePicker({
+      types:[{description:'Watch rota',accept:{'application/json':['.json']}}]
+    });
+    const txt=await (await h.getFile()).text();
+    const d=JSON.parse(txt);
+    if(!d.crew) throw new Error('not a rota file');
+    // link first, so the panel that applyRestore redraws shows the new state
+    fileHandle=h; fileState='linked'; await idbPut(h);
+    const r=applyRestore(d);
+    toast(r.old ? r.crew+' crew loaded — older file, settings and months left behind'
+                : 'Rota restored from file');
+  }catch(e){
+    if(e && /not a rota/.test(e.message||'')) toast("That file isn't a rota file");
+  }
+}
+
+let importNote='';
+function freshSettings(){ return {weekStart:1,spillBefore:2,spillAfter:2,lean:1}; }
+
+function applyRestore(d){
+  const old=(Number(d.appVersion)||0) < APP_VERSION;
+  const months=new Set(Object.keys(d.assignments||{}).map(k=>k.slice(0,7))).size;
+
+  S=Object.assign({title:'Watch Rota',logo:'',vessel:'',crew:[],assignments:{},pinned:{},
+    status:{},carried:{},settings:freshSettings()},d);
+  if(!S.status||typeof S.status!=='object') S.status={};
+  if(!S.carried||typeof S.carried!=='object') S.carried={};
+
+  // Every crew record is brought up to the shape this version expects.
+  S.crew=(S.crew||[]).map(c=>{
+    const x=Object.assign({name:'',rank:'',dept:'',embarked:true,from:'',to:'',
+      archived:false,seedWeekend:0,seedTotal:0},c);
+    x.archived=!!x.archived;
+    x.embarked=!!x.embarked;
+    delete x.partner;
+    return x;
+  });
+
+  if(old){
+    // crew only — the months and settings were built under rules that have changed
+    S.assignments={}; S.pinned={}; S.status={}; S.carried={};
+    S.settings=freshSettings();
+    importNote=S.crew.length+' crew brought across from an older backup. '
+      +(months?'The '+months+' month'+(months===1?'':'s')+' in it '
+        +(months===1?'was':'were')+' built under earlier watch rules, so '
+        +(months===1?'it was':'they were')+' left behind — press Fill this month to rebuild. ':'')
+      +'Settings were started fresh.';
+  }else{
+    S.settings=Object.assign(freshSettings(),S.settings);
+    importNote='';
+  }
+  delete S.settings.spill;
+
+  if(typeof S.title!=='string'||!S.title.trim()) S.title='Watch Rota';
+  if(typeof S.logo!=='string'||!/^data:image\//.test(S.logo)) S.logo='';
+  pruneOrphans();
+  save(); renderBrand(); renderCrew(); renderSettings(); renderRota();
+  return {old, crew:S.crew.length, months};
+}
+
+// Ask the browser to treat this as real storage rather than a disposable cache.
+async function askPersistence(){
+  try{
+    if(navigator.storage && navigator.storage.persist){
+      if(!(await navigator.storage.persisted())) await navigator.storage.persist();
+    }
+  }catch(e){}
+  renderStorage();
+}
+
+async function reconnectFile(){
+  const h=await idbGet();
+  if(!h) return;
+  try{
+    const opts={mode:'readwrite'};
+    let perm=await h.queryPermission(opts);
+    if(perm==='granted'){ fileHandle=h; fileState='linked'; }
+    else fileState='needs-ok';
+  }catch(e){ fileState='none'; }
+  renderStorage();
+}
+async function grantFile(){
+  const h=await idbGet();
+  if(!h) return;
+  try{
+    const perm=await h.requestPermission({mode:'readwrite'});
+    if(perm==='granted'){ fileHandle=h; fileState='linked'; await writeFile();
+      toast('Reconnected'); }
+  }catch(e){}
+  renderStorage();
+}
+
+/* ---------- date helpers ---------- */
+function key(d){ return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+function parseKey(k){ if(!k) return null; const p=k.split('-').map(Number); return new Date(p[0],p[1]-1,p[2]); }
+function addDays(d,n){ return new Date(d.getFullYear(),d.getMonth(),d.getDate()+n); }
+function sameDay(a,b){ return a.getFullYear()===b.getFullYear()&&a.getMonth()===b.getMonth()&&a.getDate()===b.getDate(); }
+function isWeekend(d){ const w=d.getDay(); return w===0||w===6; }
+function fmtShort(d){ return d.getDate()+' '+MONTHS_SH[d.getMonth()]; }
+
+function named(c){ return !!(c.name && c.name.trim()); }
+// On the rota at all. An arrival date puts someone on it whether or not the
+// toggle was flipped — the date is the fact, the toggle only speaks for crew
+// who have no dates at all.
+function rostered(c){ return !c.archived && named(c) && (c.embarked || !!c.from); }
+function assignable(){ return S.crew.some(rostered); }
+function active(c){ return !c.archived; }
+// Chief Officer and Chief Stew never stand a Friday or a Sunday. They take
+// Monday to Thursday, and Saturday as their only weekend day.
+// Chief Officer stands Saturday, Chief Stew stands Sunday. Neither stands a
+// Friday, and neither takes the other's weekend day. Both cover Mon-Thu.
+const SAT_RANK=/^chief\s+officer$/i;      // weekend day: Saturday
+const SUN_RANK=/^chief\s+stew/i;          // weekend day: Sunday
+function weekendDayOf(c){
+  const r=(c.rank||'').trim();
+  if(SAT_RANK.test(r)) return 6;
+  if(SUN_RANK.test(r)) return 0;
+  return null;
+}
+function restrictedRank(c){ return weekendDayOf(c)!==null; }
+function blockedDay(c,d){
+  const mine=weekendDayOf(c);
+  if(mine===null) return false;
+  const w=d.getDay();
+  if(w===5) return true;                     // never a Friday
+  if(w===0||w===6) return w!==mine;          // only their own weekend day
+  return false;
+}
+// The last weekend before someone flies out belongs to the crew staying on.
+function leavingSoon(c,d){
+  if(!c.to) return false;
+  const gap=Math.round((parseKey(c.to)-d)/DAY);
+  return gap>0 && gap<=7;
+}
+function eligible(c,d){
+  if(c.archived) return false;          // left the boat; kept only for the record
+  if(!named(c)) return false;
+  if(blockedDay(c,d)) return false;
+  const f=parseKey(c.from), t=parseKey(c.to);
+  // Travel days are never watch days: nobody stands a watch on the day they
+  // fly in or the day they fly out.
+  if(t && d>=t) return false;        // a departure date always takes them off
+  if(f) return d>f;                  // an arrival date puts them on, toggle or not
+  return !!c.embarked;               // no dates at all: the toggle decides
+}
+
+// The first weekend day a new arrival can take, leaning to their department.
+// Their arrival day is excluded, so a Saturday arrival picks up the Sunday.
+function firstWeekendAboard(c){
+  const f=parseKey(c.from);
+  if(!f) return null;
+  const start=addDays(f,1);
+  for(let i=0;i<28;i++){
+    const day=addDays(start,i);
+    if(!isWeekend(day)) continue;
+    const sat=weekendAnchor(day), sun=addDays(sat,1);
+    const order=(c.dept && weekendWants(sun)===c.dept) ? [sun,sat] : [sat,sun];
+    for(const x of order) if(x>=start && eligible(c,x)) return x;
+  }
+  return null;
+}
+function crewById(id){ return S.crew.find(c=>c.id===id) || null; }
+function crewOn(k){
+  if(S.status&&S.status[k]) return null;      // no watch stood on a vessel day
+  const c=S.assignments[k]?crewById(S.assignments[k]):null;
+  return c&&named(c)?c:null;
+}
+function vesselOn(k){ return (S.status&&S.status[k])||null; }
+function namelessDays(){
+  return Object.keys(S.assignments).filter(k=>{
+    const c=crewById(S.assignments[k]);
+    return c && !named(c);
+  });
+}
+function label(c){ return c.name; }
+
+/* =========================================================================
+   Scheduler
+   ========================================================================= */
+function buildHistory(before){
+  const h={};
+  S.crew.forEach(c=>{ h[c.id]={weekend:c.seedWeekend||0,total:c.seedTotal||0,dates:[]}; });
+  Object.keys(S.assignments).forEach(k=>{
+    const d=parseKey(k); if(d>=before) return;
+    const st=h[S.assignments[k]]; if(!st) return;
+    st.total++; st.dates.push(d);
+    if(isWeekend(d)) st.weekend++;
+  });
+  return h;
+}
+// Weekend watches each crew member took in one calendar month. Used to carry
+// last month's weekend load into this month's planning.
+// Which department each weekend leans toward. One weekend runs Deck on
+// Saturday and Interior on Sunday, the next swaps, and so on. The count runs
+// off the Saturday's own week number, so it keeps alternating across month
+// and year ends instead of restarting.
+const LEAN_PHASE = 1;
+function weekendAnchor(d){ return d.getDay()===0 ? addDays(d,-1) : d; }
+function weekendSwapped(d){
+  const a=weekendAnchor(d);
+  const dn=Math.floor(Date.UTC(a.getFullYear(),a.getMonth(),a.getDate())/DAY);
+  return ((Math.floor(dn/7)+LEAN_PHASE)%2)===1;
+}
+function weekendWants(d){
+  const sat=d.getDay()===6;
+  return weekendSwapped(d) ? (sat?'Interior':'Deck') : (sat?'Deck':'Interior');
+}
+function weekendsInMonth(y,m){
+  const out={};
+  const last=new Date(y,m+1,0).getDate();
+  for(let i=1;i<=last;i++){
+    const d=new Date(y,m,i);
+    if(!isWeekend(d)) continue;
+    const id=S.assignments[key(d)];
+    if(id) out[id]=(out[id]||0)+1;
+  }
+  return out;
+}
+// Nobody stands two watches inside this many days of each other — counted on
+// the dates themselves, so a watch on the 1st puts the next no earlier than the 7th.
+const MIN_GAP = 6;
+function recency(st,d){
+  let worst=0;
+  for(const od of st.dates){
+    const gap=Math.abs(Math.round((d-od)/DAY));
+    let p=0;
+    if(gap===0) p=9000;
+    else if(gap===1) p=3000;
+    else if(gap===2) p=900;
+    else if(gap===3) p=300;
+    else if(gap<=5) p=90;
+    if(gap===7||gap===14) p=Math.max(p,160);
+    if(p>worst) worst=p;
+  }
+  return worst;
+}
+function jitter(id,k){
+  let s=0; const str=id+'|'+k;
+  for(let i=0;i<str.length;i++) s=(s*31+str.charCodeAt(i))%9973;
+  return s/9973;
+}
+
+function generate(year,month){
+  const monthStart=new Date(year,month,1);
+  const monthEnd=new Date(year,month+1,0);
+  const dates=[];
+  for(let d=new Date(monthStart); d<=monthEnd; d=addDays(d,1)){
+    const k=key(d);
+    if(S.status[k]){ delete S.assignments[k]; delete S.pinned[k]; delete S.carried[k]; continue; }
+    // a day carried in from last month's fill is kept, exactly like a hand-set one
+    if(!S.pinned[k] && !S.carried[k]) delete S.assignments[k];
+    dates.push(new Date(d));
+  }
+
+  // Run on into the start of the next month so the two join up. Anything the
+  // next month has already built for itself, or that was set by hand, is left.
+  const carryN=Math.max(0,Math.min(3,Number(S.settings.spillAfter)||0));
+  const builtAhead=new Set(Object.keys(S.assignments)
+    .filter(k=>!S.carried[k]).map(k=>k.slice(0,7)));
+  const carryDates=[];
+  for(let i=1;i<=carryN;i++){
+    const d=addDays(monthEnd,i), k=key(d);
+    if(S.status[k]||S.pinned[k]) continue;
+    if(builtAhead.has(k.slice(0,7))) continue;   // that month stands on its own
+    delete S.assignments[k];
+    delete S.carried[k];        // re-set only if the day actually gets filled
+    carryDates.push(d);
+  }
+
+  const prevW=weekendsInMonth(year,month-1);   // last month's weekend ledger
+  const hist=buildHistory(monthStart);
+  // fold pinned days inside the month into the running totals
+  dates.forEach(d=>{
+    const k=key(d), id=S.assignments[k];
+    if(id && hist[id]){ hist[id].total++; hist[id].dates.push(d); if(isWeekend(d)) hist[id].weekend++; }
+  });
+
+  const gotWeekend=new Set();
+  dates.forEach(d=>{ const id=S.assignments[key(d)]; if(id&&isWeekend(d)) gotWeekend.add(id); });
+
+  // A crew member aboard for half the month should stand about half the
+  // watches — not get loaded up because their running total is low.
+  const monthElig={}, monthTaken={};
+  let eligDayTotal=0;
+  S.crew.forEach(c=>{
+    monthElig[c.id]=dates.filter(d=>eligible(c,d)).length;
+    monthTaken[c.id]=0;
+    eligDayTotal+=monthElig[c.id];
+  });
+  const fairShare=id=>eligDayTotal
+    ? Math.max(0.5, monthElig[id]/eligDayTotal*dates.length)
+    : 1;
+
+  dates.forEach(d=>{ const id=S.assignments[key(d)]; if(id&&monthTaken[id]!==undefined) monthTaken[id]++; });
+
+  const place=(d,id)=>{
+    const pk=key(d);
+    S.assignments[pk]=id;
+    if(d>monthEnd) S.carried[pk]=true;
+    const st=hist[id]; st.total++; st.dates.push(d);
+    monthTaken[id]=(monthTaken[id]||0)+1;
+    if(isWeekend(d)){ st.weekend++; gotWeekend.add(id); }
+  };
+
+  // MIN_GAP is a hard floor, never relaxed. If nobody has had the rest, the day
+  // is left empty and reported rather than quietly breaking the rule.
+  // Months already built AFTER this one count too, so refilling an earlier month
+  // cannot put someone on the 31st when they already hold the 1st of the next.
+  const ahead={};
+  Object.keys(S.assignments).forEach(k=>{
+    const od=parseKey(k);
+    if(od<=monthEnd) return;
+    (ahead[S.assignments[k]]=ahead[S.assignments[k]]||[]).push(od);
+  });
+  const gapOk=(c,d)=>{
+    const near=od=>Math.abs(Math.round((d-od)/DAY))<MIN_GAP;
+    const st=hist[c.id];
+    if(st&&st.dates.some(near)) return false;
+    return !(ahead[c.id]||[]).some(near);
+  };
+  const rested=(list,d)=>list.filter(c=>gapOk(c,d));
+
+  const weekendDates=dates.concat(carryDates).filter(isWeekend);
+  const weekdayDates=dates.concat(carryDates).filter(d=>!isWeekend(d));
+
+  const reservedWeekday={};
+  const inMonth=d=>d>=monthStart&&d<=monthEnd;
+
+  /* --- 1. crew joining: the first weekend after they land is theirs ----- */
+  const missedJoin=[], missedLeave=[];
+  S.crew.forEach(c=>{
+    if(!c.from||!named(c)||c.archived) return;
+    const d=firstWeekendAboard(c);
+    if(!d||!inMonth(d)) return;
+    if(S.status[key(d)]) return;            // no watch stood that day at all
+    if(S.assignments[key(d)]) return;
+    if(!gapOk(c,d)){ missedJoin.push(c.name); return; }   // rest rule wins
+    place(d,c.id);
+  });
+
+  /* --- 2. crew departing: the day before they fly, plus a weekend ------- */
+  const leavers=S.crew.filter(c=>{
+    if(!rostered(c)||!c.to) return false;
+    const t=parseKey(c.to);
+    return t>=monthStart && t<=addDays(monthEnd,7);
+  }).sort((a,b)=>parseKey(a.to)-parseKey(b.to));
+
+  leavers.forEach(c=>{
+    // The day before they fly, and nothing else. A Chief Officer or Chief Stew
+    // flying out on a Saturday steps back past the Friday to the Thursday.
+    const to=parseKey(c.to);
+    let last=null;
+    for(let i=1;i<=7;i++){
+      const d=addDays(to,-i);
+      if(S.status[key(d)]) continue;        // vessel day — keep stepping back
+      if(eligible(c,d)){ last=d; break; }
+    }
+    if(!last||!inMonth(last)||S.status[key(last)]||S.assignments[key(last)]) return;
+    if(!gapOk(c,last)){ missedLeave.push(c.name); return; }
+    if(isWeekend(last)) place(last,c.id);
+    else if(!reservedWeekday[key(last)]) reservedWeekday[key(last)]=c.id;
+  });
+
+  /* --- 3. weekends: strict lowest-weekend-count pool --- */
+  weekendDates.forEach(d=>{
+    const k=key(d); if(S.assignments[k]) return;
+    const isSat=d.getDay()===6;
+    let pool=S.crew.filter(c=>eligible(c,d));
+    const staying=pool.filter(c=>!leavingSoon(c,d));
+    if(staying.length) pool=staying;
+    if(!pool.length) return;
+    const minW=Math.min.apply(null,pool.map(c=>hist[c.id].weekend));
+    let field=rested(pool.filter(c=>hist[c.id].weekend===minW),d);
+    // the weekend-count tier may all be resting; widen to anyone rested
+    if(!field.length) field=rested(pool,d);
+    if(!field.length) return;            // leave the day empty, do not break the gap
+    let best=null,bs=Infinity;
+    field.forEach(c=>{
+      const st=hist[c.id];
+      // Everyone still has to reach the same lifetime count before anyone goes
+      // again (the pool above enforces that). Within that pool, whoever carried
+      // the lighter weekend load last month goes first.
+      let s=(prevW[c.id]||0)*9000
+           +(monthTaken[c.id]/fairShare(c.id))*6000
+           +st.total*400+recency(st,d);
+      if(S.settings.lean){
+        const want=weekendWants(d);
+        if(c.dept&&c.dept!==want) s+=250;
+      }
+      s+=jitter(c.id,k);
+      if(s<bs){bs=s;best=c;}
+    });
+    if(best) place(d,best.id);
+  });
+
+  /* --- 4. weekdays: alternate departments, even totals --- */
+  let prevDept=null;
+  weekdayDates.forEach(d=>{
+    const k=key(d);
+    if(S.assignments[k]){ const c=crewById(S.assignments[k]); prevDept=c?c.dept:prevDept; return; }
+    if(reservedWeekday[k]){
+      const c=crewById(reservedWeekday[k]);
+      if(c&&eligible(c,d)&&gapOk(c,d)){ place(d,c.id); prevDept=c.dept; return; }
+      if(c) missedLeave.push(c.name);
+    }
+    const pool=S.crew.filter(c=>eligible(c,d));
+    if(!pool.length){ prevDept=null; return; }
+    const field=rested(pool,d);
+    if(!field.length){ prevDept=null; return; }
+    let best=null,bs=Infinity;
+    field.forEach(c=>{
+      const st=hist[c.id];
+      let s=(monthTaken[c.id]/fairShare(c.id))*20000+st.total*800+recency(st,d);
+      if(prevDept&&c.dept&&c.dept===prevDept) s+=400;
+      s+=jitter(c.id,k);
+      if(s<bs){bs=s;best=c;}
+    });
+    if(best){ place(d,best.id); prevDept=best.dept; }
+  });
+
+  save();
+}
+
+/* =========================================================================
+   Calendar grid maths
+   ========================================================================= */
+function gridDays(year,month){
+  const ws=S.settings.weekStart;
+  const first=new Date(year,month,1);
+  const last=new Date(year,month+1,0);
+  let lead=(first.getDay()-ws+7)%7;
+  let trail=(ws+6-last.getDay()+7)%7;
+  const out=[];
+  for(let i=lead;i>0;i--){ const d=addDays(first,-i); out.push({d,spill:-1,rank:i}); }
+  for(let i=0;i<last.getDate();i++) out.push({d:addDays(first,i),spill:0,rank:0});
+  for(let i=1;i<=trail;i++){ const d=addDays(last,i); out.push({d,spill:1,rank:i}); }
+  return out;
+}
+function monthHasRota(y,m){
+  const last=new Date(y,m+1,0).getDate();
+  for(let i=1;i<=last;i++) if(S.assignments[key(new Date(y,m,i))]) return true;
+  return false;
+}
+function monthKeys(){
+  const set = new Set();
+  // days carried in from the month before do not make a month "built"
+  Object.keys(S.assignments).forEach(k=>{ if(!S.carried[k]) set.add(k.slice(0,7)); });
+  return set;
+}
+function monthsAfter(y,m){
+  const cut = y*12+m;
+  return [...monthKeys()]
+    .map(k=>({y:+k.slice(0,4), m:+k.slice(5,7)-1}))
+    .filter(o=>o.y*12+o.m > cut)
+    .sort((a,b)=>(a.y*12+a.m)-(b.y*12+b.m));
+}
+function hiddenCell(cell){
+  if(cell.spill===0) return false;
+  return cell.rank > (cell.spill<0 ? S.settings.spillBefore : S.settings.spillAfter);
+}
+function headers(){
+  const ws=S.settings.weekStart, out=[];
+  for(let i=0;i<7;i++) out.push((ws+i)%7);
+  return out;
+}
+
+/* =========================================================================
+   Render — rota
+   ========================================================================= */
+function renderRota(){
+  if(focusId && !crewById(focusId)) focusId=null;
+  const y=view.getFullYear(), m=view.getMonth();
+  document.getElementById('mlabel').textContent=MONTHS[m]+' '+y;
+
+  const days=gridDays(y,m);
+  const hs=headers();
+  const today=new Date();
+
+  let h='<div class="cal'+(focusId?' focused':'')+'" role="grid">'
+    +'<div class="calhead" role="row">';
+  hs.forEach(i=>{
+    h+='<div class="'+((i===0||i===6)?'we':'')+'">'+DOW_SHORT[i]+'</div>';
+  });
+  h+='</div>';
+
+  days.forEach((cell,i)=>{
+    if(i%7===0) h+='<div class="calrow">';
+    const d=cell.d, k=key(d);
+    if(hiddenCell(cell)){
+      h+='<div class="cell blank"></div>';
+    }else{
+      const c=crewOn(k);
+      const vd=vesselOn(k);
+      const id=c?c.id:null;
+      const cls=['cell'];
+      if(vd) cls.push('vessel');
+      if(isWeekend(d)) cls.push('we');
+      if(cell.spill!==0) cls.push('spill');
+      if(sameDay(d,today)) cls.push('today');
+      if(focusId&&id===focusId) cls.push('hit');
+      const lab=DOW_LONG[d.getDay()]+' '+d.getDate()+' '+MONTHS[d.getMonth()]+', '
+        +(vd?vesselLabel(vd)+' — no watch':c?c.name:'nobody yet')
+        +(S.pinned[k]&&!vd?', set by hand':'');
+      h+='<button class="'+cls.join(' ')+'" data-k="'+k+'" tabindex="-1"'
+        +' aria-label="'+esc(lab)+'">'
+        +'<span class="dnum" aria-hidden="true">'+String(d.getDate()).padStart(2,'0')+'</span>'
+        +(vd?'<span class="vlabel" aria-hidden="true">'+esc(vesselLabel(vd))+'</span>'
+           :c?'<span class="who" aria-hidden="true">'+esc(c.name)+'</span>'
+           :'<span class="empty" aria-hidden="true">—</span>')
+        +(c&&c.dept&&!vd?'<span class="dept '+c.dept+'"></span>':'')
+        +(S.pinned[k]&&!vd?'<span class="pin" title="Set by hand"></span>':'')
+        +'</button>';
+    }
+    if(i%7===6) h+='</div>';
+  });
+  h+='</div>';
+  document.getElementById('calwrap').innerHTML=h;
+
+  // one tab stop for the whole grid; arrow keys move inside it
+  const cells=[...document.querySelectorAll('.cell[data-k]')];
+  const start=cells.find(c=>c.classList.contains('today'))||cells[0];
+  if(start) start.tabIndex=0;
+
+  fitNames();
+  renderStart();
+  renderFocus();
+  renderStale();
+  renderWhy(y,m);
+  renderUndo();
+  setGenState();
+  renderTally(y,m);
+  renderWarnings(y,m);
+  renderPrintSheet(y,m);
+}
+
+// Day cells are narrow on a phone. Size every name in the grid to the same
+// value — the largest that fits the longest name — so it reads as one sheet
+// instead of wrapping into "JACO / B".
+function fitNames(){
+  const names=document.querySelectorAll('.cell .who');
+  const cell=document.querySelector('.cell');
+  if(!names.length||!cell) return;
+  const room=cell.clientWidth-10;
+  if(room<=0) return;
+  let longest=1;
+  names.forEach(el=>{ longest=Math.max(longest, el.textContent.trim().length); });
+  const fs=Math.max(8, Math.min(12.5, room/(longest*0.655)));
+  const ls=fs<10.5?'0':'.04em';
+  names.forEach(el=>{ el.style.fontSize=fs.toFixed(1)+'px'; el.style.letterSpacing=ls; });
+}
+
+// ---- first-run prompt ----------------------------------------------------
+function setGenState(){
+  const g=document.getElementById('gen');
+  if(g) g.disabled = !assignable();
+}
+function renderStart(){
+  const el=document.getElementById('startwrap');
+  if(!el) return;
+  if(assignable()){ el.innerHTML=''; return; }
+  const some=S.crew.length>0;
+  el.innerHTML='<div class="start"><h3>'
+    +(some?'Nobody can stand a watch yet':'Add your crew to get started')+'</h3>'
+    +'<p>'+(some
+      ? 'Everyone on the list is either ashore or still unnamed. Give them a name and switch Embarked on, and the rota can be filled.'
+      : 'The rota needs to know who is aboard before it can build anything. Add each crew member, '
+        +'set their department and their dates aboard. '
+        +(canBindFile()
+          ? 'Then point it at a file in Settings so the crew you enter are kept for good.'
+          : 'Add this to your home screen from the browser share menu, or the browser clears it after about a week.'))
+    +'</p><button class="btn" data-go="crew">'
+    +(some?'Open the crew list':'Add crew')+'</button>'
+    +(some?'':'<button class="btn quiet" data-go="restore" style="margin-left:8px">'
+      +'Had crew before? Restore them</button>')
+    +'</div>';
+}
+
+// ---- who is on, and when -------------------------------------------------
+function renderFocus(){
+  const el=document.getElementById('focuswrap');
+  if(!el) return;
+  const c=focusId?crewById(focusId):null;
+  if(!c){ el.innerHTML=''; return; }
+  const y=view.getFullYear(), m=view.getMonth();
+  const last=new Date(y,m+1,0).getDate();
+  const days=[];
+  for(let i=1;i<=last;i++){
+    const d=new Date(y,m,i);
+    if(S.assignments[key(d)]===c.id)
+      days.push('<b>'+DOW_SHORT[d.getDay()].slice(0,3)+' '+i+'</b>'
+        +(isWeekend(d)?' <span title="Weekend">(w/e)</span>':''));
+  }
+  el.innerHTML='<div class="focus"><div class="ftop"><h3>'+esc(c.name)+'</h3>'
+    +'<button class="fclose" data-unfocus>Show everyone</button></div>'
+    +'<p class="fdates">'+(days.length
+      ? days.length+' watch'+(days.length===1?'':'es')+' in '+MONTHS[m]+' — '+days.join(', ')
+      : 'No watches in '+MONTHS[m]+'.')+'</p></div>';
+}
+
+// ---- months built before the one just refilled ---------------------------
+function renderStale(){
+  const el=document.getElementById('stalewrap');
+  if(!el) return;
+  if(!staleList.length){ el.innerHTML=''; return; }
+  const names=staleList.map(o=>MONTHS_SH[o.m]+' '+o.y);
+  el.innerHTML='<div class="stale"><p>'+names.join(', ')
+    +(staleList.length===1?' was':' were')+' built before this month changed, so '
+    +(staleList.length===1?'it is':'they are')
+    +' still working off the old weekend ledger.</p>'
+    +'<div class="actions" style="margin:0">'
+    +'<button class="btn" id="refillrest">Refill '+(staleList.length===1?'it':'them')+'</button>'
+    +'<button class="btn quiet" id="dropstale">Leave as is</button></div></div>';
+}
+
+// ---- why the month came out this way -------------------------------------
+function renderWhy(y,m){
+  const el=document.getElementById('whywrap');
+  if(!el) return;
+  const monthStart=new Date(y,m,1), last=new Date(y,m+1,0).getDate();
+  let any=false;
+  for(let i=1;i<=last;i++) if(S.assignments[key(new Date(y,m,i))]){ any=true; break; }
+  if(!any){ el.innerHTML=''; return; }
+
+  const before=buildHistory(monthStart);
+  const prev=weekendsInMonth(y,m-1);
+  const {t,w}=monthCounts(y,m);
+  const lines=[];
+
+  // weekends
+  const wd=[];
+  for(let i=1;i<=last;i++){
+    const d=new Date(y,m,i);
+    if(!isWeekend(d)) continue;
+    const c=S.assignments[key(d)]?crewById(S.assignments[key(d)]):null;
+    if(c) wd.push({d,c});
+  }
+  if(wd.length){
+    const lo=Math.min.apply(null,wd.map(x=>before[x.c.id]?before[x.c.id].weekend:0));
+    const first=wd.filter(x=>(before[x.c.id]?before[x.c.id].weekend:0)===lo).map(x=>x.c.name);
+    lines.push(wd.length+' weekend day'+(wd.length===1?'':'s')+' to cover. '
+      +[...new Set(first)].join(', ')+' came in on '+lo+' weekend'+(lo===1?'':'s')
+      +' — the fewest — so they went first.');
+  }
+  if(wd.length&&S.settings.lean){
+    const runs=[];
+    for(let i=1;i<=last;i++){
+      const d=new Date(y,m,i);
+      if(d.getDay()!==6) continue;
+      runs.push(d.getDate()+(weekendSwapped(d)?' Interior/Deck':' Deck/Interior'));
+    }
+    if(runs.length) lines.push('Weekend departments alternate — Saturday/Sunday by date: '
+      +runs.join(', ')+'. It is a tiebreak, so fairness can still override it.');
+  }
+  const carried=Object.keys(prev).filter(id=>prev[id]>=2&&crewById(id)).map(id=>crewById(id).name);
+  if(carried.length) lines.push(carried.join(', ')+' took two or more weekends last month, '
+    +'so they sit behind everyone else in the queue this month.');
+
+  // doubles this month
+  const dbl=S.crew.filter(c=>w[c.id]>1).map(c=>c.name);
+  if(dbl.length) lines.push(dbl.join(', ')+' took a second weekend, which only happens '
+    +'once everyone aboard has had one.');
+
+  // leavers
+  S.crew.forEach(c=>{
+    if(!rostered(c)||!c.to) return;
+    const to=parseKey(c.to);
+    if(to<monthStart||to>addDays(new Date(y,m,last),7)) return;
+    const mine=[];
+    for(let i=1;i<=last;i++){
+      const d=new Date(y,m,i);
+      if(S.assignments[key(d)]===c.id) mine.push(d);
+    }
+    if(mine.length) lines.push(esc(c.name)+' leaves '+fmtShort(to)+' — the day before is '
+      +'theirs and the weekend went to the crew staying on: '
+      +mine.map(d=>DOW_SHORT[d.getDay()].slice(0,3)+' '+d.getDate()).join(', ')+'.');
+  });
+
+  lines.push('Nobody is placed within '+MIN_GAP+' days of their own last watch — '
+    +'that gap is never relaxed, so a day is left empty before it is broken.');
+  const satCrew=S.crew.filter(c=>rostered(c)&&weekendDayOf(c)===6).map(c=>c.name);
+  const sunCrew=S.crew.filter(c=>rostered(c)&&weekendDayOf(c)===0).map(c=>c.name);
+  if(satCrew.length||sunCrew.length){
+    const bits=[];
+    if(satCrew.length) bits.push(satCrew.join(', ')+' on Saturdays');
+    if(sunCrew.length) bits.push(sunCrew.join(', ')+' on Sundays');
+    lines.push('By rank, '+bits.join(' and ')+' for the weekend, Monday to Thursday '
+      +'otherwise, and no Fridays.');
+  }
+
+  S.crew.forEach(c=>{
+    if(!c.from||!named(c)||c.archived) return;
+    const d=firstWeekendAboard(c);
+    if(!d||d<monthStart||d>new Date(y,m,last)) return;
+    if(S.assignments[key(d)]!==c.id) return;
+    lines.push(esc(c.name)+' joins '+fmtShort(parseKey(c.from))+' — no watch on the travel '
+      +'day, so their first weekend aboard is '+DOW_LONG[d.getDay()]+' '+d.getDate()
+      +(c.dept?', which is the '+c.dept+' side of that weekend.':'.'));
+  });
+
+  // spread
+  const on=S.crew.filter(c=>rostered(c)&&t[c.id]!==undefined);
+  if(on.length>1){
+    const v=on.map(c=>t[c.id]);
+    lines.push('Watches this month run '+Math.min.apply(null,v)+'–'+Math.max.apply(null,v)
+      +' per person.');
+  }
+  const pins=Object.keys(S.pinned).filter(k=>k.startsWith(key(monthStart).slice(0,7))).length;
+  if(pins) lines.push(pins+' day'+(pins===1?'':'s')+' you set by hand '
+    +(pins===1?'was':'were')+' left alone.');
+
+  el.innerHTML='<details class="why"><summary>Why this month looks like this</summary>'
+    +'<ul>'+lines.map(x=>'<li>'+x+'</li>').join('')+'</ul></details>';
+}
+
+function monthCounts(y,m){
+  const t={}, w={};
+  S.crew.forEach(c=>{ t[c.id]=0; w[c.id]=0; });
+  const last=new Date(y,m+1,0).getDate();
+  for(let i=1;i<=last;i++){
+    const d=new Date(y,m,i), id=S.assignments[key(d)];
+    if(id&&t[id]!==undefined){ t[id]++; if(isWeekend(d)) w[id]++; }
+  }
+  return {t,w};
+}
+
+function renderTally(y,m){
+  const el=document.getElementById('tallywrap');
+  if(!S.crew.length){ el.innerHTML=''; return; }
+  const {t,w}=monthCounts(y,m);
+  const prev=weekendsInMonth(y,m-1);
+  let h='<div class="tally"><h2>Watches this month'
+    +'<span class="cols">last w/e · this w/e · total</span></h2>';
+  S.crew.forEach(c=>{
+    const n=t[c.id], wk=w[c.id], pw=prev[c.id]||0;
+    if(!active(c)&&!n&&!pw) return;
+    h+='<div class="trow'+(focusId===c.id?' picked':'')+'" data-crew="'+c.id+'" '
+      +'role="button" tabindex="0" aria-pressed="'+(focusId===c.id)+'">'
+      +'<span class="nm'+(rostered(c)?'':' off')+'">'+esc(label(c))
+      +(rostered(c)?'':' <span class="off">· ashore</span>')+'</span>'
+      +'<span class="ct">'
+      +'<span class="pill last'+(pw?'':' zero')+'" title="Weekend watches last month">'+(pw||'–')+'</span>'
+      +'<span class="pill w'+(wk?'':' zero')+'" title="Weekend watches this month">'+(wk||'–')+'</span>'
+      +'<span class="pill'+(n?'':' zero')+'" title="All watches this month">'+(n||'–')+'</span>'
+      +'</span></div>';
+  });
+  h+='</div>';
+  el.innerHTML=h;
+}
+
+function renderWarnings(y,m){
+  const el=document.getElementById('warnwrap');
+  const out=[];
+  const last=new Date(y,m+1,0).getDate();
+  const monthStart=new Date(y,m,1), monthEnd=new Date(y,m,last);
+
+  let gaps=0, restedOut=0;
+  for(let i=1;i<=last;i++){
+    const d=new Date(y,m,i), kk=key(d);
+    if(S.status[kk]) continue;                 // deliberately no watch
+    if(!S.assignments[kk]){
+      const any=S.crew.some(c=>eligible(c,d));
+      if(any) restedOut++; else gaps++;
+    }
+  }
+  if(restedOut){
+    // how many crew a month this long needs if nobody may work inside MIN_GAP days
+    const have=S.crew.filter(rostered).length;
+    out.push(restedOut+' day'+(restedOut===1?' is':'s are')+' unfilled because everyone '
+      +'available already has a watch inside '+MIN_GAP+' days. The rest gap is never '
+      +'broken, so these are left for you to place by hand. You have '+have+' crew aboard; '
+      +'a month this long needs about 10 to fill every day under a '+MIN_GAP+'-day gap.');
+  }
+  // when nobody at all can stand a watch the first-run prompt says so; don't repeat it
+  if(gaps && assignable())
+    out.push(gaps+' day'+(gaps>1?'s have':' has')+' nobody embarked and available.');
+
+  const stranded=namelessDays().length;
+  if(stranded) out.push(stranded+' day'+(stranded===1?' is':'s are')+' assigned to a crew '
+    +'member with no name, so '+(stranded===1?'it':'they')+' will print blank. Add the name '
+    +'on the Crew tab and '+(stranded===1?'it comes':'they come')+' straight back.');
+
+  const noName=S.crew.filter(c=>(c.embarked||c.from)&&active(c)&&!named(c)).length;
+  if(noName) out.push(noName+' crew member'+(noName===1?'':'s')+' still '
+    +(noName===1?'has':'have')+' no name, so '+(noName===1?'it is':'they are')
+    +' left out of the rota. Add names on the Crew tab.');
+
+  // weekend fairness across all history
+  const hist=buildHistory(addDays(monthEnd,1));
+  const onboard=S.crew.filter(rostered);
+  if(onboard.length>1){
+    const ws=onboard.map(c=>hist[c.id].weekend);
+    const lo=Math.min.apply(null,ws), hi=Math.max.apply(null,ws);
+    if(hi-lo>=2){
+      const behind=onboard.filter(c=>hist[c.id].weekend===lo).map(c=>c.name);
+      out.push('Weekend watches are '+lo+'–'+hi+' across the crew. Furthest behind: '+behind.join(', ')+'.');
+    }
+  }
+
+  // Editing someone's dates after the month is built can strand their watches
+  // outside the window — the month is not rebuilt behind your back. Days you set
+  // by hand are left alone, since choosing someone off-dates is a deliberate act.
+  const offDates=[];
+  for(let i=1;i<=last;i++){
+    const d=new Date(y,m,i), k=key(d), id=S.assignments[k];
+    if(!id||S.pinned[k]) continue;
+    const c=crewById(id);
+    if(!c||!named(c)) continue;
+    const f=parseKey(c.from), t=parseKey(c.to);
+    let why='';
+    if(t&&d>=t) why = (+d===+t) ? 'the day they leave' : 'after they leave '+fmtShort(t);
+    else if(f&&d<=f) why = (+d===+f) ? 'the day they join' : 'before they join '+fmtShort(f);
+    if(why) offDates.push(esc(c.name)+' on '+fmtShort(d)+', '+why);
+  }
+  if(offDates.length) out.push((offDates.length===1?'A watch sits':offDates.length+' watches sit')
+    +' outside the crew member\'s dates aboard — '+offDates.slice(0,4).join('; ')
+    +(offDates.length>4?'; and '+(offDates.length-4)+' more':'')
+    +'. Refill the month to move '+(offDates.length===1?'it':'them')+'.');
+
+  // Same again for rank: changing one can strand the weekend days it no longer allows.
+  const wrongDay=[];
+  for(let i=1;i<=last;i++){
+    const d=new Date(y,m,i), id=S.assignments[key(d)];
+    if(!id) continue;
+    const c=crewById(id);
+    if(c&&named(c)&&blockedDay(c,d))
+      wrongDay.push(esc(c.name)+' on '+fmtShort(d));
+  }
+  if(wrongDay.length) out.push(wrongDay.join('; ')
+    +' — '+(wrongDay.length===1?'that rank does':'those ranks do')
+    +' not stand a watch on that day. Refill the month to move '
+    +(wrongDay.length===1?'it':'them')+'.');
+
+  // joining and departing crew
+  S.crew.forEach(c=>{
+    if(!rostered(c)) return;
+
+    if(c.from){
+      const d=firstWeekendAboard(c);
+      if(d&&d>=monthStart&&d<=monthEnd&&S.assignments[key(d)]!==c.id)
+        out.push(esc(c.name)+' joins '+fmtShort(parseKey(c.from))
+          +' — their first weekend ('+fmtShort(d)+') went to someone else.');
+    }
+
+    if(!c.to) return;
+    const t=parseKey(c.to);
+    if(t<monthStart||t>addDays(monthEnd,7)) return;
+    let lastDay=null;
+    for(let i=1;i<=7;i++){
+      const d=addDays(t,-i);
+      if(eligible(c,d)){ lastDay=d; break; }
+    }
+    if(!lastDay||lastDay<monthStart||lastDay>monthEnd) return;
+    if(S.assignments[key(lastDay)]!==c.id)
+      out.push(esc(c.name)+' leaves '+fmtShort(t)+' — their last watch before going ('
+        +fmtShort(lastDay)+') is on someone else.');
+  });
+
+  if(!out.length){ el.innerHTML=''; return; }
+  el.innerHTML='<div class="warn"><h2>Worth a look</h2><ul>'+out.map(x=>'<li>'+x+'</li>').join('')+'</ul></div>';
+}
+
+/* =========================================================================
+   Print sheet
+   ========================================================================= */
+/* =========================================================================
+   Handing the viewer a file
+   -------------------------------------------------------------------------
+   An ordinary anchor download everywhere — a local file, a web server,
+   GitHub Pages. Inside the claude.ai artifact viewer anchor downloads are
+   blocked, so if that runtime is present the file goes through it instead.
+   Nothing here is required for the app to work; it just stops a backup from
+   silently doing nothing in that one place.
+   ========================================================================= */
+let dlCap;                       // undefined = not asked yet, null = not there
+function viewerDownloads(){
+  if(dlCap!==undefined) return dlCap;
+  dlCap = (window.claude && typeof window.claude.use==='function')
+    ? window.claude.use('downloads').catch(()=>null)
+    : null;
+  return dlCap;
+}
+async function offerFile(filename, blob){
+  const cap = await viewerDownloads();
+  if(cap){
+    try{
+      await cap.save({filename, data:blob});
+      return 'saved';
+    }catch(e){
+      if(e && e.code==='declined') return 'declined';
+      // anything else: fall through and try the ordinary way
+    }
+  }
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download=filename;
+  a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+  return 'saved';
+}
+
+/* =========================================================================
+   Writing the PDF directly
+   -------------------------------------------------------------------------
+   Browsers have no "save as PDF" call — window.print() is the only way into
+   their PDF engine, and that means the print dialog. So the sheet is written
+   out as a PDF here instead: rectangles, hairlines and text in the standard
+   fonts every reader already carries, which is why this costs a few kilobytes
+   rather than bundling a whole PDF library.
+   ========================================================================= */
+const W_HELV=[278,278,355,556,556,889,667,191,333,333,389,584,278,333,278,278,
+556,556,556,556,556,556,556,556,556,556,278,278,584,584,584,556,1015,
+667,667,722,722,667,611,778,722,278,500,667,556,833,722,778,667,778,722,667,611,722,667,944,667,667,611,
+278,278,278,469,556,333,
+556,556,500,556,556,278,556,556,222,222,500,222,833,556,556,556,556,333,500,278,556,500,722,500,500,500,
+334,260,334,584];
+const W_HELVB=[278,333,474,556,556,889,722,238,333,333,389,584,278,333,278,278,
+556,556,556,556,556,556,556,556,556,556,333,333,584,584,584,611,975,
+722,722,722,722,667,611,778,722,278,556,722,611,833,722,778,667,778,722,667,611,722,667,944,667,667,611,
+333,278,333,584,556,333,
+556,611,556,611,556,333,611,611,278,278,556,278,889,611,611,611,611,389,556,333,611,556,778,556,556,500,
+389,280,389,584];
+function pdfW(s,size,bold,track){
+  const t=bold?W_HELVB:W_HELV; let w=0;
+  for(let i=0;i<s.length;i++){ const c=s.charCodeAt(i);
+    w += (c>=32&&c<=126) ? t[c-32] : 556; }
+  return w/1000*size + (track||0)*Math.max(0,s.length-1);
+}
+
+const PW=841.89, PH=595.28;                 // A4 landscape
+const P_NAVY=[0.1216,0.2196,0.3922], P_GREY=[0.349,0.349,0.349],
+      P_HEAD=[0.851,0.851,0.851], P_RULE=[0.749,0.749,0.749],
+      P_WHITE=[1,1,1], P_BLACK=[0,0,0];
+const P_M=36, P_BAND=111.3, P_RULEH=26.6, P_TOP=178.3, P_HDR=16.6, P_BODY=354;
+
+function PdfPage(){ this.ops=[]; }
+PdfPage.prototype.rect=function(x,yTop,w,h,rgb){
+  this.ops.push(rgb.join(' ')+' rg');
+  this.ops.push([x.toFixed(2),(PH-yTop-h).toFixed(2),w.toFixed(2),h.toFixed(2)].join(' ')+' re f');
+};
+PdfPage.prototype.line=function(x1,y1,x2,y2,wd,rgb){
+  this.ops.push(rgb.join(' ')+' RG');
+  this.ops.push(wd.toFixed(2)+' w');
+  this.ops.push(x1.toFixed(2)+' '+(PH-y1).toFixed(2)+' m '
+    +x2.toFixed(2)+' '+(PH-y2).toFixed(2)+' l S');
+};
+PdfPage.prototype.text=function(s,x,yTop,o){
+  o=o||{}; const size=o.size||10, bold=!!o.bold, track=o.track||0, rgb=o.rgb||P_BLACK;
+  const str=String(s);
+  const esc=str.replace(/[\\()]/g,m=>'\\'+m).replace(/[^\x20-\x7e]/g,'?');
+  let X=x;
+  if(o.align==='center') X=x-pdfW(str,size,bold,track)/2;
+  else if(o.align==='right') X=x-pdfW(str,size,bold,track);
+  this.ops.push('BT');
+  this.ops.push(rgb.join(' ')+' rg');
+  if(o.fauxBold){ this.ops.push(rgb.join(' ')+' RG');
+    this.ops.push(o.fauxBold.toFixed(2)+' w'); this.ops.push('2 Tr'); }
+  else this.ops.push('0 Tr');
+  this.ops.push('/'+(bold?'F2':'F1')+' '+size+' Tf');
+  if(track) this.ops.push(track.toFixed(2)+' Tc');
+  this.ops.push(X.toFixed(2)+' '+(PH-yTop).toFixed(2)+' Td');
+  this.ops.push('('+esc+') Tj');
+  if(track) this.ops.push('0 Tc');
+  this.ops.push('ET');
+};
+
+function buildPdf(pages){
+  const objs=[]; const add=o=>{ objs.push(o); return objs.length; };
+  const kids=[];
+  add('<< /Type /Catalog /Pages 2 0 R >>');
+  add('');
+  add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>');
+  add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>');
+  pages.forEach(pg=>{
+    const c=pg.ops.join('\n');
+    const cid=add('<< /Length '+c.length+' >>\nstream\n'+c+'\nendstream');
+    kids.push(add('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 '+PW+' '+PH+']'
+      +' /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents '+cid+' 0 R >>'));
+  });
+  objs[1]='<< /Type /Pages /Count '+pages.length+' /Kids ['
+    +kids.map(i=>i+' 0 R').join(' ')+'] >>';
+  let out='%PDF-1.4\n'; const off=[0];
+  objs.forEach((b,i)=>{ off.push(out.length); out+=(i+1)+' 0 obj\n'+b+'\nendobj\n'; });
+  const xref=out.length;
+  out+='xref\n0 '+(objs.length+1)+'\n0000000000 65535 f \n';
+  for(let i=1;i<=objs.length;i++) out+=String(off[i]).padStart(10,'0')+' 00000 n \n';
+  out+='trailer\n<< /Size '+(objs.length+1)+' /Root 1 0 R >>\nstartxref\n'+xref+'\n%%EOF';
+  return out;
+}
+
+// One month drawn to the same measurements the on-screen sheet uses.
+function drawMonth(pg,y,m){
+  const days=gridDays(y,m), hs=headers();
+  const rows=Math.ceil(days.length/7), rowH=P_BODY/rows;
+  const CW=(PW-2*P_M)/7;
+
+  pg.rect(P_M,P_M,PW-2*P_M,P_BAND,P_NAVY);
+  const title=MONTHS_SH[m].toUpperCase()+' '+y;
+  const base=P_M+(P_BAND-40*0.718)/2+40*0.718;
+  pg.text(title,P_M+35.9,base,{size:40,bold:true,rgb:P_WHITE,track:6.4,fauxBold:0.9});
+
+  pg.rect(P_M,P_M+P_BAND+2.2,PW-2*P_M,P_RULEH,P_GREY);
+
+  pg.rect(P_M,P_TOP,PW-2*P_M,P_HDR,P_HEAD);
+  hs.forEach((dw,i)=>pg.text(DOW_LONG[dw],P_M+CW*(i+0.5),P_TOP+P_HDR/2+11*0.36,
+    {size:11,rgb:P_GREY,align:'center'}));
+
+  const bot=P_TOP+P_HDR+P_BODY;
+  for(let i=0;i<=7;i++) pg.line(P_M+CW*i,P_TOP,P_M+CW*i,bot,0.75,P_RULE);
+  pg.line(P_M,P_TOP,PW-P_M,P_TOP,0.75,P_RULE);
+  pg.line(P_M,P_TOP+P_HDR,PW-P_M,P_TOP+P_HDR,0.75,P_RULE);
+  for(let r=1;r<=rows;r++) pg.line(P_M,P_TOP+P_HDR+rowH*r,PW-P_M,P_TOP+P_HDR+rowH*r,0.75,P_RULE);
+
+  days.forEach((cell,i)=>{
+    if(hiddenCell(cell)) return;
+    const col=i%7, row=Math.floor(i/7);
+    const x=P_M+CW*col, yTop=P_TOP+P_HDR+rowH*row, k=key(cell.d);
+    pg.text(String(cell.d.getDate()).padStart(2,'0'),x+CW-5,yTop+3.8+11*0.718,
+      {size:11,bold:true,rgb:P_GREY,align:'right'});
+    const vd=vesselOn(k), c=crewOn(k);
+    const nm=vd?vesselLabel(vd).toUpperCase():c?c.name.toUpperCase():'';
+    if(!nm) return;
+    const fs=nm.length>12?7.5:nm.length>9?8.5:10;
+    pg.text(nm,x+CW/2,yTop+19.2+fs*0.718,
+      {size:fs,bold:!vd,rgb:vd?P_GREY:P_BLACK,align:'center',track:vd?fs*0.06:0});
+  });
+}
+
+function savePdf(y,m,count){
+  const pages=[];
+  for(let i=0;i<count;i++){
+    const d=new Date(y,m+i,1);
+    const pg=new PdfPage();
+    drawMonth(pg,d.getFullYear(),d.getMonth());
+    pages.push(pg);
+  }
+  const str=buildPdf(pages);
+  const bytes=new Uint8Array(str.length);
+  for(let i=0;i<str.length;i++) bytes[i]=str.charCodeAt(i)&0xff;
+  const stem=((S.title||'watch-rota').toLowerCase().replace(/[^a-z0-9]+/g,'-')
+    .replace(/^-|-$/g,''))||'watch-rota';
+  const endD=new Date(y,m+count-1,1);
+  const name=stem+'-'+MONTHS_SH[m].toLowerCase()+'-'+y
+    +(count>1?'-to-'+MONTHS_SH[endD.getMonth()].toLowerCase()+'-'+endD.getFullYear():'')+'.pdf';
+  offerFile(name, new Blob([bytes],{type:'application/pdf'}));
+  return name;
+}
+
+function renderPrintSheets(y,m,count){
+  let out='';
+  for(let i=0;i<count;i++){
+    const d=new Date(y,m+i,1);
+    out+=buildSheet(d.getFullYear(),d.getMonth());
+  }
+  document.getElementById('sheetview').innerHTML=out;
+}
+function renderPrintSheet(y,m){
+  document.getElementById('sheetview').innerHTML=buildSheet(y,m);
+}
+function buildSheet(y,m){
+  const days=gridDays(y,m), hs=headers();
+  const rows=Math.ceil(days.length/7);
+  // The grid always ends where the Word original does, so a five-week month
+  // gets taller rows and a six-week month shorter ones — all equal either way.
+  const rowH=(354/rows).toFixed(2);
+
+  let h='<div class="psheet">'
+    +'<div class="pband"><span class="pm">'+MONTHS_SH[m]+'</span>'
+    +'<span class="py">'+y+'</span></div>'
+    +'<div class="prule"></div>'
+    +'<table class="pcal"><thead><tr>';
+  hs.forEach(i=>h+='<th>'+DOW_LONG[i]+'</th>');
+  h+='</tr></thead><tbody>';
+
+  days.forEach((cell,i)=>{
+    if(i%7===0) h+='<tr>';
+    const d=cell.d, k=key(d);
+    const td='<td style="height:'+rowH+'pt">';
+    if(hiddenCell(cell)){
+      h+=td+'</td>';
+    }else{
+      const vd=vesselOn(k);
+      const c=crewOn(k);
+      const nm=vd?vesselLabel(vd).toUpperCase():c?c.name.toUpperCase():'';
+      const fs=nm.length>12?7.5:nm.length>9?8.5:10;
+      h+=td+'<div class="pd">'+String(d.getDate()).padStart(2,'0')+'</div>'
+        +(nm?'<div class="pn'+(vd?' pv':'')+'" style="font-size:'+fs+'pt">'+esc(nm)+'</div>':'')
+        +'</td>';
+    }
+    if(i%7===6) h+='</tr>';
+  });
+  h+='</tbody></table></div>';
+  return h;
+}
+
+/* =========================================================================
+   Render — crew
+   ========================================================================= */
+function renderCrew(){
+  const el=document.getElementById('crewlist');
+  if(!S.crew.length){
+    el.innerHTML='<div class="empty-state"><p>No crew yet. Add everyone who could stand a watch, '
+      +'then set who is embarked and their dates aboard.</p>'
+      +'<button class="btn" onclick="addCrew()">Add the first crew member</button></div>';
+    return;
+  }
+  const card=(c,i)=>{
+    const open=expanded.has(c.id);
+    return '<div class="crewcard'+(rostered(c)?'':' off')+(open?' open':'')+'">'
+      +'<div class="crewtop">'
+        +'<button class="grab2" data-ex="'+i+'" aria-expanded="'+open+'">'
+          +'<span class="chev">▶</span>'
+          +'<span class="nm">'+esc(c.name||'Unnamed')+'</span>'
+        +'</button>'
+        +'<label class="sw"><input type="checkbox" data-f="embarked" data-i="'+i+'"'
+          +(c.embarked?' checked':'')+' aria-label="Embarked"><span></span></label>'
+      +'</div>'
+      +'<div class="fields"'+(open?'':' hidden')+'>'
+        +fld(i,'name','Name','text',c.name)
+        +sel(i,'dept','Department',c.dept,['Deck','Interior'])
+        +sel(i,'rank','Rank',c.rank,RANKS,'Never printed on the rota')
+        +fld(i,'from','Arrives on','date',c.from,
+             'Puts them on the rota from the day after, toggle or not. No watch on the day itself.')
+        +fld(i,'to','Departs on','date',c.to,'No watch this day. Takes the day before; the weekend goes to the crew staying.')
+      +'</div>'
+      +(open?'<div class="crewfoot">'
+        +'<button class="btn ghost" data-arch="'+i+'">Archive</button>'
+        +'<button class="btn quiet danger" data-del="'+i+'">Delete</button></div>':'')
+    +'</div>';
+  };
+
+  const onboard=S.crew.map((c,i)=>({c,i})).filter(x=>active(x.c));
+  const gone=S.crew.map((c,i)=>({c,i})).filter(x=>!active(x.c));
+
+  let h=onboard.map(x=>card(x.c,x.i)).join('');
+  if(gone.length){
+    h+='<details class="arch"'+(archOpen?' open':'')+'><summary>Archived · '+gone.length+'</summary>'
+      +'<p class="archnote">Off the rota and out of the fairness counts. Their name still '
+      +'shows on months they already worked.</p>'
+      +gone.map(x=>'<div class="archrow"><span>'+esc(x.c.name||'Unnamed')+'</span>'
+        +'<span class="archbtns">'
+        +'<button class="btn quiet" data-restore="'+x.i+'">Bring back</button>'
+        +'<button class="btn quiet danger" data-del="'+x.i+'">Delete</button></span></div>').join('')
+      +'</details>';
+  }
+  el.innerHTML=h;
+  const d=el.querySelector('.arch');
+  if(d) d.addEventListener('toggle',()=>{ archOpen=d.open; });
+}
+function fld(i,f,lab,type,val,hint){
+  return '<div class="f'+(hint?' wide':'')+'"><label>'+lab+'</label>'
+    +'<input type="'+type+'" data-f="'+f+'" data-i="'+i+'" value="'+esc(val||'')+'">'
+    +(hint?'<span class="hint">'+hint+'</span>':'')+'</div>';
+}
+function sel(i,f,lab,val,opts,hint){
+  // Keep anything already saved that isn't on the list, so no rank is lost.
+  const list=opts.indexOf(val)===-1&&val ? opts.concat([val]) : opts;
+  return '<div class="f'+(hint?' wide':'')+'"><label>'+lab+'</label>'
+    +'<select data-f="'+f+'" data-i="'+i+'">'
+    +[''].concat(list).map(o=>'<option value="'+esc(o)+'"'+(val===o?' selected':'')+'>'
+      +(o?esc(o):'Not set')+'</option>').join('')
+    +'</select>'
+    +(hint?'<span class="hint">'+hint+'</span>':'')+'</div>';
+}
+function addCrew(){
+  S.crew.push({id:'c'+Date.now()+Math.floor(Math.random()*999),name:'',rank:'',
+    dept:'',embarked:true,from:'',to:'',archived:false,
+    seedWeekend:seedLevel(),seedTotal:0});
+  expanded.clear();
+  expanded.add(S.crew[S.crew.length-1].id);
+  save(); renderCrew(); renderRota();
+  const inp=document.querySelector('#crewlist .crewcard:last-child input[data-f="name"]');
+  if(inp){ inp.focus(); inp.scrollIntoView({block:'center'}); }
+}
+// A new joiner starts level with whoever is currently furthest behind,
+// so they don't hoover up every weekend watch.
+function seedLevel(){
+  const on=S.crew.filter(rostered);
+  if(!on.length) return 0;
+  const h=buildHistory(new Date(3000,0,1));
+  return Math.min.apply(null,on.map(c=>h[c.id].weekend));
+}
+
+/* =========================================================================
+   Assign sheet
+   ========================================================================= */
+let asgKey=null;
+function openAssign(k){
+  asgKey=k;
+  const d=parseKey(k);
+  document.getElementById('asgTitle').textContent=DOW_LONG[d.getDay()]+' '+d.getDate()+' '+MONTHS[d.getMonth()];
+  const cur=S.assignments[k];
+  const vd=vesselOn(k);
+  document.getElementById('asgSub').textContent=vd
+    ? 'Marked '+vesselLabel(vd)+' — no watch stood. Pick a crew member to put a watch back on.'
+    : cur
+    ? 'Currently '+(crewById(cur)?crewById(cur).name:'unknown')+'. Pick someone else, or clear the day.'
+    : 'Nobody on this day yet.';
+
+  const avail=S.crew.filter(c=>eligible(c,d));
+  const rest=S.crew.filter(c=>!eligible(c,d)&&named(c)&&active(c));
+  const {t,w}=monthCounts(d.getFullYear(),d.getMonth());
+  const pw=weekendsInMonth(d.getFullYear(),d.getMonth()-1);
+  const ord=n=>n+(n%10==1&&n%100!=11?'st':n%10==2&&n%100!=12?'nd':n%10==3&&n%100!=13?'rd':'th');
+  const near=id=>{
+    const b=addDays(d,-1), a=addDays(d,1);
+    if(S.assignments[key(b)]===id) return 'already on the '+ord(b.getDate());
+    if(S.assignments[key(a)]===id) return 'already on the '+ord(a.getDate());
+    return '';
+  };
+  let h='';
+  h+='<div class="optgroup">No watch this day</div>';
+  VESSEL_DAYS.forEach(v=>{
+    h+='<button class="opt vopt'+(vd===v.id?' sel':'')+'" data-vessel="'+v.id+'">'
+      +v.label+'<span class="tag">nobody on watch</span></button>';
+  });
+  h+='<button class="opt no" data-pick="">Leave this day empty</button>';
+  h+='<div class="optgroup">Put someone on watch</div>';
+  avail.forEach(c=>{
+    const bits=[];
+    if(c.dept) bits.push(c.dept);
+    bits.push((t[c.id]||0)+' this month');
+    if(w[c.id]) bits.push(w[c.id]+' w/e');
+    if(pw[c.id]) bits.push(pw[c.id]+' w/e last month');
+    const n=near(c.id);
+    if(n) bits.push(n);
+    h+='<button class="opt'+(cur===c.id?' sel':'')+'" data-pick="'+c.id+'">'+esc(c.name)
+      +'<span class="tag'+(n?' close':'')+'">'+bits.join(' · ')+'</span></button>';
+  });
+  if(rest.length){
+    h+='<div style="padding:12px 18px 4px;font-size:11px;letter-spacing:.09em;'
+      +'text-transform:uppercase;color:var(--slate);font-weight:650">Not available this day</div>';
+    rest.forEach(c=>{
+      h+='<button class="opt no'+(cur===c.id?' sel':'')+'" data-pick="'+c.id+'">'+esc(c.name)
+        +'<span class="tag">'
+        +(blockedDay(c,d)?'not this day, by rank':!rostered(c)?'ashore':'outside dates')
+        +'</span></button>';
+    });
+  }
+  document.getElementById('asgOpts').innerHTML=h;
+  document.getElementById('assign').classList.add('on');
+}
+function closeAssign(){ document.getElementById('assign').classList.remove('on'); asgKey=null; }
+
+/* =========================================================================
+   Month picker
+   ========================================================================= */
+function openMonthPick(){
+  pickY=view.getFullYear();
+  drawMonthPick();
+  document.getElementById('mpick').classList.add('on');
+}
+function drawMonthPick(){
+  document.getElementById('ylabel').textContent=pickY;
+  const has=monthKeys();
+  document.getElementById('mgrid').innerHTML=MONTHS_SH.map((nm,i)=>{
+    const cur=(pickY===view.getFullYear()&&i===view.getMonth());
+    const filled=has.has(pickY+'-'+String(i+1).padStart(2,'0'));
+    return '<button data-m="'+i+'" aria-current="'+cur+'"'
+      +(filled?' class="has"':'')+'>'+nm+'</button>';
+  }).join('');
+}
+function closeSheet(id){ document.getElementById(id).classList.remove('on'); }
+
+/* =========================================================================
+   Print range
+   ========================================================================= */
+function openPrintRange(){
+  const y=view.getFullYear(), m=view.getMonth();
+  document.getElementById('prangeSub').textContent=
+    'Starting from '+MONTHS[m]+' '+y+'. Saves a PDF to your downloads, one page a month.';
+  const opts=[1,3,6,12];
+  document.getElementById('prangeOpts').innerHTML=opts.map(n=>{
+    let empty=0;
+    for(let i=0;i<n;i++){ const d=new Date(y,m+i,1);
+      if(!monthHasRota(d.getFullYear(),d.getMonth())) empty++; }
+    const tag = n===1
+      ? (empty?'this month is still empty':'')
+      : (empty?empty+' of '+n+' still empty':'all filled');
+    return '<button class="opt" data-n="'+n+'">'
+      +(n===1?'This month only':n+' months')
+      +'<span class="tag">'+tag+'</span></button>';
+  }).join('')
+  +'<div class="optgroup">Or send it to a printer</div>'
+  +'<button class="opt no" data-print="1">Open the print dialog</button>';
+  document.getElementById('prange').classList.add('on');
+}
+
+/* =========================================================================
+   Misc
+   ========================================================================= */
+function esc(s){ return String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+let tid;
+function toast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg; t.classList.add('up');
+  clearTimeout(tid); tid=setTimeout(()=>t.classList.remove('up'),2600);
+}
+function syncSeg(id,val){
+  document.querySelectorAll('#'+id+' button').forEach(b=>
+    b.setAttribute('aria-pressed', String(Number(b.dataset.v)===Number(val))));
+}
+function renderSaveChip(){
+  const el=document.getElementById('savechip');
+  if(!el) return;
+  const safe = fileState==='linked';
+  el.className='savechip'+(safe?'':' risk');
+  el.innerHTML=safe?'In a file':'Browser only';
+  el.title=safe
+    ? 'Every change is written to your rota file'
+    : 'Kept in this browser only — tap to make it permanent';
+}
+
+// Shown once there is crew to lose and nothing durable holding it.
+function renderProtect(){
+  const els=[document.getElementById('protectwrap'),
+             document.getElementById('protectwrap2')].filter(Boolean);
+  if(!els.length) return;
+  const el={ set innerHTML(v){ els.forEach(x=>x.innerHTML=v); } };
+  const atRisk = S.crew.length>0 && fileState!=='linked' && !protectHidden;
+  if(!atRisk){ el.innerHTML=''; return; }
+  el.innerHTML='<div class="protect"><h3>Your crew is only in this browser</h3>'
+    +'<p>'+(canBindFile()
+      ? 'Browsers clear this kind of storage on their own, and "clear browsing data" wipes it. Point it at a file and every change is written there as well.'
+      : 'On a phone or tablet the browser deletes this after about a week of not opening the app. Settings shows the two ways to stop that.')
+    +'</p><div class="actions">'
+    +(canBindFile()?'<button class="btn" data-protect="file">Keep it in a file</button>':'')
+    +'<button class="btn ghost" data-protect="how">'+(canBindFile()?'Download a backup':'Show me how')+'</button>'
+    +'<button class="btn quiet" data-protect="later">Later</button>'
+    +'</div></div>';
+}
+
+function renderBrand(){
+  const t=(S.title&&S.title.trim())||'Watch Rota';
+  const el=document.getElementById('titleText');
+  el.textContent=t;
+  // long names step down rather than getting cut off
+  el.style.fontSize = t.length>26?'12px' : t.length>20?'13.5px' : t.length>15?'15px' : '16px';
+  el.style.letterSpacing = t.length>20?'.06em' : t.length>15?'.10em' : '.16em';
+  document.getElementById('vesselName').textContent=S.vessel||'';
+  document.title=t+(S.vessel?' · '+S.vessel:'');
+  const img=document.getElementById('logoImg');
+  if(S.logo){ img.src=S.logo; img.hidden=false; img.alt=t+' logo'; }
+  else { img.removeAttribute('src'); img.hidden=true; }
+  const prev=document.getElementById('logoPreview');
+  if(prev){
+    prev.innerHTML=S.logo
+      ? '<div class="logoshow"><img src="'+S.logo+'" alt="Current logo">'
+        +'<span>Shown before the name in the header</span></div>'
+      : '';
+  }
+  const clr=document.getElementById('logoClear');
+  if(clr) clr.hidden=!S.logo;
+}
+
+// Scale an uploaded image down before storing it — a phone photo would fill
+// the browser's whole allowance on its own.
+function shrinkImage(file, cb){
+  const fr=new FileReader();
+  fr.onerror=()=>cb(null,'That file could not be read');
+  fr.onload=()=>{
+    const img=new Image();
+    img.onerror=()=>cb(null,"That file isn't an image the browser can read");
+    img.onload=()=>{
+      const MAX=320;
+      const scale=Math.min(1, MAX/Math.max(img.width||1, img.height||1));
+      const w=Math.max(1,Math.round((img.width||MAX)*scale));
+      const h=Math.max(1,Math.round((img.height||MAX)*scale));
+      const cv=document.createElement('canvas');
+      cv.width=w; cv.height=h;
+      const cx=cv.getContext('2d');
+      cx.drawImage(img,0,0,w,h);
+      let out;
+      try{ out=cv.toDataURL('image/png'); }
+      catch(e){ cb(null,'That image could not be processed'); return; }
+      if(out.length>300000){                       // fall back to a flattened jpeg
+        const cv2=document.createElement('canvas');
+        cv2.width=w; cv2.height=h;
+        const c2=cv2.getContext('2d');
+        c2.fillStyle='#fff'; c2.fillRect(0,0,w,h);
+        c2.drawImage(img,0,0,w,h);
+        out=cv2.toDataURL('image/jpeg',0.85);
+      }
+      cb(out,null);
+    };
+    img.src=fr.result;
+  };
+  fr.readAsDataURL(file);
+}
+
+function renderStorage(){
+  const el=document.getElementById('storeState');
+  if(!el) return;
+  const bind=document.getElementById('bindfile');
+  const grant=document.getElementById('grantfile');
+  const open=document.getElementById('openfile');
+  let h='<div class="sstate">';
+
+  if(fileState==='linked'){
+    h+='<p><span class="good">Saved to a file on this computer.</span> Every change is '
+      +'written straight to it, so it survives the browser clearing its own storage.</p>';
+  }else if(fileState==='needs-ok'){
+    h+='<p><span class="risk">Your rota file needs reconnecting.</span> The browser asks '
+      +'again each time it restarts. One tap and saving to the file resumes.</p>';
+  }else if(canBindFile()){
+    h+='<p><span class="risk">Saved in this browser only.</span> That is a cache, not a '
+      +'filing cabinet — clearing browsing data wipes it, and browsers drop it on their '
+      +'own after a while. Pick a file and every change gets written there too.</p>';
+  }else{
+    h+='<p><span class="risk">Saved in this browser only, and this browser cannot write '
+      +'to a file.</span> On an iPhone or iPad the browser deletes this kind of storage '
+      +'after about a week of not opening the app. Two things make it stick:</p>'
+      +'<ul><li>Open it in Safari, tap Share, then <b>Add to Home Screen</b>, and use it '
+      +'from that icon. Home-screen apps are exempt from the weekly clear-out.</li>'
+      +'<li>Download a backup now and then, and keep it somewhere safe.</li></ul>';
+  }
+  if(rescued) h+='<p><span class="risk">A damaged record was found and set aside</span> '
+    +'rather than overwritten. Load your most recent backup to get it back.</p>';
+  h+='</div>';
+  el.innerHTML=h;
+
+  if(bind) bind.hidden=!(canBindFile()&&fileState!=='linked'&&fileState!=='needs-ok');
+  if(grant) grant.hidden=fileState!=='needs-ok';
+  if(open) open.hidden=!canBindFile();
+  renderSaveChip();
+  renderProtect();
+  renderBackup();
+}
+function renderBackup(){
+  const el=document.getElementById('backupState');
+  if(!el) return;
+  const months=new Set(Object.keys(S.assignments).map(k=>k.slice(0,7))).size;
+  const live=S.crew.filter(c=>!c.archived).length;
+  const gone=S.crew.filter(c=>c.archived).length;
+  let h='<div class="sstate">';
+  if(!S.backupAt){
+    h+='<p class="risk">No backup downloaded yet.</p>';
+  }else{
+    const days=Math.floor((Date.now()-S.backupAt)/86400000);
+    const when=days<1?'today':days===1?'yesterday':days+' days ago';
+    h+='<p'+(days>21?' class="risk"':'')+'>Last backup downloaded '+when+'.'
+      +(days>21?' Worth taking a fresh one.':'')+'</p>';
+  }
+  h+='<p>'+live+' crew on the rota'+(gone?', '+gone+' archived':'')
+    +', '+months+' month'+(months===1?'':'s')+' built.</p>';
+  if(importNote) h+='<p class="risk">'+esc(importNote)+'</p>';
+  h+='</div>';
+  el.innerHTML=h;
+}
+
+function renderSignin(){
+  const el=document.getElementById('signinState');
+  if(!el) return;
+  const a=readAuth();
+  let h='<div class="sstate">';
+  h+= a&&a.user
+    ? '<p>Signed in as <b>'+esc(a.user)+'</b>. Recovery phrase set '
+       +(a.rhash?'<span class="good">yes</span>':'<span class="risk">no</span>')+'.</p>'
+    : '<p class="risk">No sign-in set on this device.</p>';
+  h+='<p>Build '+BUILD+' · '+BUILD_DATE+'</p></div>';
+  el.innerHTML=h;
+}
+
+function renderSettings(){
+  document.getElementById('setTitle').value=S.title||'';
+  document.getElementById('setVessel').value=S.vessel||'';
+  renderBrand();
+  syncSeg('segWeek',S.settings.weekStart);
+  syncSeg('segBefore',S.settings.spillBefore);
+  syncSeg('segAfter',S.settings.spillAfter);
+  syncSeg('segLean',S.settings.lean);
+  const h=buildHistory(new Date(3000,0,1));
+  const on=S.crew.filter(rostered);
+  renderStorage();
+  renderSignin();
+  document.getElementById('wkcounts').innerHTML = on.length
+    ? on.map(c=>esc(c.name)+' — '+h[c.id].weekend+' weekend'+(h[c.id].weekend===1?'':'s')).join('<br>')
+    : 'Nobody embarked.';
+}
+
+/* =========================================================================
+   Events
+   ========================================================================= */
+function showTab(name){
+  document.querySelectorAll('.tabs button').forEach(x=>
+    x.setAttribute('aria-selected', String(x.dataset.tab===name)));
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('on'));
+  document.getElementById('p-'+name).classList.add('on');
+  if(name==='settings') renderSettings();
+  if(name==='crew') renderCrew();
+  if(name==='rota') renderRota();
+  window.scrollTo(0,0);
+}
+document.querySelectorAll('.tabs button').forEach(b=>{ b.onclick=()=>showTab(b.dataset.tab); });
+
+const go=(dy)=>{ view=new Date(view.getFullYear(),view.getMonth()+dy,1); staleList=[]; renderRota(); };
+document.getElementById('prev').onclick=()=>go(-1);
+document.getElementById('next').onclick=()=>go(1);
+document.getElementById('mlabel').onclick=openMonthPick;
+
+document.getElementById('gen').onclick=()=>{
+  if(!assignable()){ toast('Add a named crew member who is embarked first'); return; }
+  const y=view.getFullYear(), m=view.getMonth();
+  pushUndo('filling '+MONTHS[m]);
+  generate(y,m);
+  staleList=monthsAfter(y,m);
+  renderRota();
+  toast('Filled '+MONTHS[m]+'. Days you set by hand were kept.');
+};
+document.getElementById('clr').onclick=()=>{
+  const y=view.getFullYear(),m=view.getMonth(),last=new Date(y,m+1,0).getDate();
+  pushUndo('clearing '+MONTHS[m]);
+  for(let i=1;i<=last;i++){ const k=key(new Date(y,m,i));
+    delete S.assignments[k]; delete S.pinned[k]; delete S.status[k]; delete S.carried[k]; }
+  staleList=[];
+  save(); renderRota(); toast('Cleared '+MONTHS[m]+' — Undo is there if you need it');
+};
+document.getElementById('undo').onclick=doUndo;
+document.getElementById('pdf').onclick=openPrintRange;
+
+// month picker
+document.getElementById('yprev').onclick=()=>{ pickY--; drawMonthPick(); };
+document.getElementById('ynext').onclick=()=>{ pickY++; drawMonthPick(); };
+document.getElementById('gotoday').onclick=()=>{
+  const n=new Date(); view=new Date(n.getFullYear(),n.getMonth(),1);
+  staleList=[]; closeSheet('mpick'); renderRota();
+};
+document.getElementById('mpick').addEventListener('click',e=>{
+  if(e.target.hasAttribute('data-close')){ closeSheet('mpick'); return; }
+  const b=e.target.closest('[data-m]'); if(!b) return;
+  view=new Date(pickY,Number(b.dataset.m),1);
+  staleList=[]; closeSheet('mpick'); renderRota();
+});
+
+// print range
+document.getElementById('prange').addEventListener('click',e=>{
+  if(e.target.hasAttribute('data-close')){ closeSheet('prange'); return; }
+  if(e.target.closest('[data-print]')){
+    closeSheet('prange');
+    renderPrintSheets(view.getFullYear(),view.getMonth(),1);
+    setTimeout(()=>{ window.print(); renderPrintSheet(view.getFullYear(),view.getMonth()); },80);
+    return;
+  }
+  const b=e.target.closest('[data-n]'); if(!b) return;
+  closeSheet('prange');
+  const n=Number(b.dataset.n);
+  try{
+    const name=savePdf(view.getFullYear(),view.getMonth(),n);
+    toast('Saved '+name+' to your downloads');
+  }catch(err){
+    console.error(err);
+    toast("Couldn't build the PDF — try the print dialog instead");
+  }
+});
+
+// refill the months that came after
+document.getElementById('stalewrap').addEventListener('click',e=>{
+  if(e.target.id==='dropstale'){ staleList=[]; renderStale(); return; }
+  if(e.target.id!=='refillrest') return;
+  pushUndo('refilling the later months');
+  staleList.forEach(o=>generate(o.y,o.m));
+  const n=staleList.length; staleList=[];
+  renderRota(); toast('Refilled '+n+' later month'+(n===1?'':'s'));
+});
+
+// first-run prompt jumps to the crew list
+document.getElementById('savechip').onclick=()=>{
+  showTab('settings');
+  const c=document.getElementById('storeCard');
+  if(c) c.scrollIntoView({block:'start',behavior:'smooth'});
+};
+['protectwrap','protectwrap2'].forEach(id=>{
+  const w=document.getElementById(id);
+  if(!w) return;
+  w.addEventListener('click',e=>{
+    const b=e.target.closest('[data-protect]'); if(!b) return;
+    const what=b.dataset.protect;
+    if(what==='file') bindNewFile();
+    else if(what==='how'){
+      if(canBindFile()) document.getElementById('exp').click();
+      else { showTab('settings');
+        const c=document.getElementById('storeCard');
+        if(c) c.scrollIntoView({block:'start'}); }
+    } else { protectHidden=true; renderProtect(); }
+  });
+});
+
+document.getElementById('startwrap').addEventListener('click',e=>{
+  if(e.target.dataset.go==='crew') showTab('crew');
+  if(e.target.dataset.go==='restore'){
+    showTab('settings');
+    if(canBindFile()) openRotaFile(); else document.getElementById('imp').click();
+  }
+});
+
+// pick out one crew member's days
+document.getElementById('tallywrap').addEventListener('click',e=>{
+  const r=e.target.closest('[data-crew]'); if(!r) return;
+  focusId = focusId===r.dataset.crew ? null : r.dataset.crew;
+  renderRota();
+});
+document.getElementById('tallywrap').addEventListener('keydown',e=>{
+  if(e.key!=='Enter'&&e.key!==' ') return;
+  const r=e.target.closest('[data-crew]'); if(!r) return;
+  e.preventDefault();
+  focusId = focusId===r.dataset.crew ? null : r.dataset.crew;
+  renderRota();
+});
+document.getElementById('focuswrap').addEventListener('click',e=>{
+  if(e.target.hasAttribute('data-unfocus')){ focusId=null; renderRota(); }
+});
+
+// arrow keys walk the grid
+document.getElementById('calwrap').addEventListener('keydown',e=>{
+  const cur=e.target.closest('.cell[data-k]'); if(!cur) return;
+  const map={ArrowLeft:-1,ArrowRight:1,ArrowUp:-7,ArrowDown:7,Home:'first',End:'last'};
+  const mv=map[e.key]; if(mv===undefined) return;
+  e.preventDefault();
+  const cells=[...document.querySelectorAll('.cell[data-k]')];
+  const i=cells.indexOf(cur);
+  let t;
+  if(mv==='first') t=cells[0];
+  else if(mv==='last') t=cells[cells.length-1];
+  else t=cells[Math.min(cells.length-1,Math.max(0,i+mv))];
+  if(!t) return;
+  cells.forEach(c=>c.tabIndex=-1);
+  t.tabIndex=0; t.focus();
+});
+
+document.getElementById('calwrap').addEventListener('click',e=>{
+  const c=e.target.closest('.cell'); if(!c||c.classList.contains('blank')) return;
+  openAssign(c.dataset.k);
+});
+document.getElementById('assign').addEventListener('click',e=>{
+  if(e.target.hasAttribute('data-close')){ closeAssign(); return; }
+  const v=e.target.closest('[data-vessel]');
+  if(v){
+    pushUndo('that day change');
+    const id=v.dataset.vessel;
+    if(S.status[asgKey]===id) delete S.status[asgKey];     // tapping it again clears it
+    else { S.status[asgKey]=id; delete S.assignments[asgKey]; delete S.pinned[asgKey];
+           delete S.carried[asgKey]; }
+    save(); closeAssign(); renderRota();
+    return;
+  }
+  const b=e.target.closest('[data-pick]'); if(!b) return;
+  const id=b.dataset.pick;
+  pushUndo('that day change');
+  delete S.status[asgKey];
+  delete S.carried[asgKey];          // a hand-set day is yours, not carried
+  if(id){ S.assignments[asgKey]=id; S.pinned[asgKey]=true; }
+  else { delete S.assignments[asgKey]; delete S.pinned[asgKey]; }
+  save(); closeAssign(); renderRota();
+});
+
+document.getElementById('addcrew').onclick=addCrew;
+document.getElementById('sortname').onclick=()=>{
+  S.crew.sort((a,b)=>(a.name||'').localeCompare(b.name||''));
+  save(); renderCrew(); toast('Sorted by name');
+};
+document.getElementById('sortrank').onclick=()=>{
+  S.crew.sort((a,b)=>rankOrder(a)-rankOrder(b)||(a.name||'').localeCompare(b.name||''));
+  save(); renderCrew(); toast('Sorted by rank');
+};
+document.getElementById('crewlist').addEventListener('input',e=>{
+  const f=e.target.dataset.f; if(f===undefined) return;
+  const c=S.crew[Number(e.target.dataset.i)]; if(!c) return;
+  c[f]= e.target.type==='checkbox' ? e.target.checked : e.target.value;
+  save();
+
+  // Update the card in place so the field being typed into keeps focus.
+  const card=e.target.closest('.crewcard');
+  if(card){
+    if(f==='name') card.querySelector('.nm').textContent=c.name||'Unnamed';
+    if(f==='embarked'||f==='from') card.classList.toggle('off',!rostered(c));
+  }
+  if(f==='rank' && !c.dept && RANK_DEPT[c.rank]){
+    c.dept=RANK_DEPT[c.rank];
+    save(); renderCrew();
+  }
+  renderRota();
+});
+document.getElementById('crewlist').addEventListener('click',e=>{
+  const ex=e.target.closest('[data-ex]');
+  if(ex){
+    const c=S.crew[Number(ex.dataset.ex)];
+    if(expanded.has(c.id)) expanded.delete(c.id); else expanded.add(c.id);
+    renderCrew();
+    return;
+  }
+  const a=e.target.closest('[data-arch]');
+  if(a){
+    const c=S.crew[Number(a.dataset.arch)];
+    c.archived=true; c.embarked=false;
+    expanded.delete(c.id); archOpen=true;
+    save(); renderCrew(); renderRota();
+    toast((c.name||'They')+' archived — past months keep their name');
+    return;
+  }
+  const rb=e.target.closest('[data-restore]');
+  if(rb){
+    const c=S.crew[Number(rb.dataset.restore)];
+    c.archived=false; c.embarked=true;
+    c.seedWeekend=seedLevel();          // rejoin level with whoever is furthest behind
+    save(); renderCrew(); renderRota();
+    toast((c.name||'They')+' are back on the rota');
+    return;
+  }
+  const b=e.target.closest('[data-del]'); if(!b) return;
+  const i=Number(b.dataset.del), c=S.crew[i];
+  const mine=Object.keys(S.assignments).filter(k=>S.assignments[k]===c.id).length;
+  if(!confirm('Delete '+(c.name||'this crew member')+' for good?'
+    +(mine?'\n\n'+mine+' watch'+(mine===1?'':'es')+' already on the calendar will be erased '
+      +'with them. Archive instead if you want those months to stay as they were.':''))) return;
+  Object.keys(S.assignments).forEach(k=>{ if(S.assignments[k]===c.id){
+    delete S.assignments[k]; delete S.pinned[k]; delete S.carried[k]; } });
+  S.crew.splice(i,1); save(); renderCrew(); renderRota();
+});
+
+document.getElementById('setTitle').addEventListener('input',e=>{
+  S.title=e.target.value; save(); renderBrand();
+});
+document.getElementById('setVessel').addEventListener('input',e=>{
+  S.vessel=e.target.value; save(); renderBrand();
+});
+
+document.getElementById('logoPick').onclick=()=>document.getElementById('logoFile').click();
+document.getElementById('logoFile').onchange=e=>{
+  const f=e.target.files[0]; e.target.value='';
+  if(!f) return;
+  if(!/^image\//.test(f.type)){ toast('Pick an image file'); return; }
+  shrinkImage(f,(data,err)=>{
+    if(err||!data){ toast(err||'That image could not be used'); return; }
+    const was=S.logo;
+    S.logo=data;
+    try{
+      localStorage.setItem(STORE, JSON.stringify(S));
+      renderBrand();
+      toast('Logo added');
+    }catch(ex){
+      S.logo=was; renderBrand();
+      toast('That image is too big to store — try a smaller one');
+    }
+  });
+};
+document.getElementById('logoClear').onclick=()=>{
+  S.logo=''; save(); renderBrand(); toast('Logo removed');
+};
+[['segWeek','weekStart'],['segBefore','spillBefore'],
+ ['segAfter','spillAfter'],['segLean','lean']].forEach(([id,k])=>{
+  document.getElementById(id).addEventListener('click',e=>{
+    const b=e.target.closest('button'); if(!b) return;
+    S.settings[k]=Number(b.dataset.v); save(); syncSeg(id,S.settings[k]); renderRota();
+  });
+});
+
+document.getElementById('signOut').onclick=()=>{
+  window.__booted=true;            // already built; just put the screen back up
+  openLock();
+};
+document.getElementById('chgPass').onclick=()=>{
+  ['cpOld','cpNew','cpNew2'].forEach(i=>document.getElementById(i).value='');
+  document.getElementById('cpErr').hidden=true;
+  document.getElementById('cpass').classList.add('on');
+};
+document.getElementById('cpass').addEventListener('click',e=>{
+  if(e.target.hasAttribute('data-close')) closeSheet('cpass');
+});
+document.getElementById('cpGo').onclick=async()=>{
+  const err=document.getElementById('cpErr');
+  const show=m=>{ err.hidden=false; err.textContent=m; };
+  const a=readAuth(); if(!a) return show('No sign-in is set.');
+  const oldP=document.getElementById('cpOld').value;
+  const nu=document.getElementById('cpNew').value;
+  if(nu.length<6) return show('Use a password of at least 6 characters.');
+  if(nu!==document.getElementById('cpNew2').value) return show('The two new passwords do not match.');
+  const btn=document.getElementById('cpGo'); btn.textContent='Checking…'; btn.disabled=true;
+  try{
+    if(await kdf(oldP,a.salt,a.iters)!==a.hash){
+      btn.textContent='Change it'; btn.disabled=false;
+      return show('That current password is not right.');
+    }
+    const salt=newSalt();
+    a.salt=salt; a.hash=await kdf(nu,salt); a.fails=0; writeAuth(a);
+    btn.textContent='Change it'; btn.disabled=false;
+    closeSheet('cpass'); renderSignin(); toast('Password changed');
+  }catch(e){ console.error(e); btn.textContent='Change it'; btn.disabled=false;
+    show('Could not change it. Try again.'); }
+};
+document.getElementById('newPhrase').onclick=async()=>{
+  const a=readAuth(); if(!a) return;
+  if(!confirm('Generate a new recovery phrase?\n\nThe old six words stop working straight away.')) return;
+  try{
+    const phrase=makePhrase(), rs=newSalt();
+    a.rsalt=rs; a.rhash=await kdf(normPhrase(phrase),rs); writeAuth(a);
+    pendingPhrase=phrase;
+    showPhraseScreen(phrase);
+  }catch(e){ console.error(e); toast('Could not make a new phrase'); }
+};
+
+document.getElementById('bindfile').onclick=bindNewFile;
+document.getElementById('grantfile').onclick=grantFile;
+document.getElementById('openfile').onclick=openRotaFile;
+document.getElementById('exp').onclick=()=>{
+  const blob=new Blob([JSON.stringify(S,null,2)],{type:'application/json'});
+  const name='watch-rota-backup-'+key(new Date())+'.json';
+  offerFile(name, blob).then(r=>{
+    if(r==='declined'){ toast('Backup not saved'); return; }
+    S.backupAt=Date.now(); save();
+    toast('Backup downloaded');
+  });
+};
+document.getElementById('imp').onclick=()=>document.getElementById('impfile').click();
+document.getElementById('impfile').onchange=e=>{
+  const f=e.target.files[0]; if(!f) return;
+  const r=new FileReader();
+  r.onload=()=>{
+    try{
+      const d=JSON.parse(r.result);
+      if(!d.crew) throw new Error('not a rota backup');
+      S=Object.assign({title:'Watch Rota',logo:'',vessel:'',crew:[],assignments:{},pinned:{},
+        settings:{weekStart:1,spillBefore:2,spillAfter:2,lean:1}},d);
+      if(typeof S.title!=='string'||!S.title.trim()) S.title='Watch Rota';
+      if(typeof S.logo!=='string'||!/^data:image\//.test(S.logo)) S.logo='';
+      S.settings=Object.assign({weekStart:1,spillBefore:2,spillAfter:2,lean:1},S.settings);
+      if(S.settings.spill!==undefined&&d.settings&&d.settings.spillBefore===undefined){
+        S.settings.spillBefore=S.settings.spillAfter=S.settings.spill;
+      }
+      delete S.settings.spill;
+      const r=applyRestore(d);
+      toast(r.old ? r.crew+' crew loaded — older backup, settings and months left behind'
+                  : 'Backup restored');
+    }catch(err){ toast("That file isn't a rota backup"); }
+  };
+  r.readAsText(f); e.target.value='';
+};
+document.getElementById('resetwk').onclick=()=>{
+  if(!confirm('Reset the weekend cycle? Everyone starts level again from today.')) return;
+  const h=buildHistory(new Date(3000,0,1));
+  S.crew.forEach(c=>{ c.seedWeekend=(c.seedWeekend||0)-h[c.id].weekend; });
+  save(); renderSettings(); renderRota(); toast('Weekend cycle reset');
+};
+document.addEventListener('keydown',e=>{
+  if(e.key!=='Escape') return;
+  closeAssign(); closeSheet('mpick'); closeSheet('prange'); closeSheet('cpass');
+});
+
+// Chrome puts the document title in the print header. Drop it while the
+// print dialog is open so nothing of ours appears outside the sheet.
+let titleWhilePrinting='';
+window.addEventListener('beforeprint',()=>{
+  titleWhilePrinting=document.title; document.title=' ';
+});
+window.addEventListener('afterprint',()=>{
+  if(titleWhilePrinting){ document.title=titleWhilePrinting; titleWhilePrinting=''; }
+});
+
+// Rotating the phone changes the cell width, so re-fit the names.
+let rz;
+window.addEventListener('resize',()=>{ clearTimeout(rz); rz=setTimeout(fitNames,120); });
+window.addEventListener('orientationchange',()=>setTimeout(fitNames,250));
+
+/* =========================================================================
+   Getting in
+   -------------------------------------------------------------------------
+   Credentials live under their OWN storage key, never inside S. That keeps
+   the password hash out of every backup file — a backup you email to someone
+   carries the rota and nothing else — and means restoring a backup can't
+   change who can open the app.
+
+   The password is never stored. What's kept is a PBKDF2-SHA256 hash over a
+   random salt, and the same again for the recovery phrase.
+   ========================================================================= */
+const AUTH_STORE = 'crewWatchRota.auth';
+const KDF_ITERS  = 210000;
+
+const PHRASE_WORDS = ('anchor,beacon,bridge,cable,canvas,cargo,chart,cleat,coral,crane,'
++'current,davit,deck,drift,ensign,fathom,fender,ferry,float,galley,gangway,harbour,hatch,'
++'haul,heading,helm,hull,inlet,island,jetty,keel,knot,lagoon,lantern,ledger,lifeboat,'
++'locker,mainsail,marina,mast,mooring,nautical,ocean,offshore,outboard,paddle,passage,'
++'pennant,pilot,plank,port,prow,quay,radar,reef,rigging,rudder,sailor,salvage,sandbar,'
++'schooner,seabed,signal,skipper,sonar,spinnaker,starboard,stern,swell,tender,tidal,tide,'
++'tiller,transom,trawler,voyage,wake,wharf,winch,windlass,yacht,aurora,basalt,beacon,'
++'birch,cedar,cinder,clover,cobalt,copper,crimson,crystal,dune,ember,fern,flint,garnet,'
++'glacier,granite,harvest,hollow,indigo,ivory,jasper,juniper,lantern,lichen,maple,marble,'
++'meadow,mineral,obsidian,onyx,opal,orchard,pebble,pine,prairie,quartz,ridge,river,sable,'
++'sage,sapphire,shale,silver,slate,spruce,summit,thicket,thistle,timber,topaz,tundra,'
++'valley,verdant,willow,zephyr,almond,amber,anvil,apron,arbour,arrow,aspen,atlas,bellow,'
++'bishop,bramble,brindle,bronze,burrow,camber,candle,cavern,chisel,cipher,citadel,cobble,'
++'compass,conduit,cornice,cotton,cradle,crater,cypress,dagger,damask,derby,dialect,dollar,'
++'domino,dragon,drummer,eagle,easel,echo,eclipse,emblem,engine,etching,falcon,fallow,'
++'fathom,ferrous,fiddle,filter,flagon,flannel,fodder,forge,fossil,fountain,fresco,gable,'
++'gallop,gambit,gasket,gauntlet,gavel,girder,glimmer,gossamer,grotto,gusset,hammer,harbor,'
++'hearth,hedge,herald,hickory,hinge,hobby,hornet,ingot,inkwell,iris,jackal,jersey,jigsaw,'
++'kettle,keystone,kindling,lacquer,ladder,lantern,lattice,legend,lever,linen,lintel,'
++'locket,lumber,magnet,mallet,mantle,marigold,mason,matrix,medley,mellow,mercury,mica,'
++'minaret,mitten,monarch,mortar,mosaic,musket,nectar,nimbus,nozzle,oracle,orbit,otter,'
++'paddock,pagoda,palette,pantry,parcel,parlour,pewter,phoenix,pillar,pivot,plume,poplar,'
++'postern,pulley,pumice,quiver,rafter,rampart,raven,relic,rivet,rosin,rotor,saddle,'
++'satchel,scarlet,sconce,scroll,sedge,sentry,shutter,sickle,silo,sinew,siphon,sledge,'
++'solder,sparrow,spindle,spire,stanza,stirrup,stucco,sundial,talon,tandem,tapestry,'
++'tassel,tavern,temple,tether,thorn,thresh,tinder,tonic,torrent,trellis,trinket,trowel,'
++'tumbler,turret,vellum,velvet,vessel,vineyard,walnut,warden,weaver,wicker,wisteria,'
++'yarrow,zenith').split(',');
+
+function b64(bytes){ let s=''; bytes.forEach(b=>s+=String.fromCharCode(b));
+  return btoa(s); }
+function unb64(str){ const bin=atob(str); const out=new Uint8Array(bin.length);
+  for(let i=0;i<bin.length;i++) out[i]=bin.charCodeAt(i); return out; }
+
+async function kdf(secret, saltB64, iters){
+  const key=await crypto.subtle.importKey('raw', new TextEncoder().encode(secret),
+    'PBKDF2', false, ['deriveBits']);
+  const bits=await crypto.subtle.deriveBits(
+    {name:'PBKDF2', salt:unb64(saltB64), iterations:iters||KDF_ITERS, hash:'SHA-256'},
+    key, 256);
+  return b64(new Uint8Array(bits));
+}
+function newSalt(){ const b=new Uint8Array(16); crypto.getRandomValues(b); return b64(b); }
+
+function readAuth(){
+  try{ const raw=localStorage.getItem(AUTH_STORE); return raw?JSON.parse(raw):null; }
+  catch(e){ return null; }
+}
+function writeAuth(a){
+  try{ localStorage.setItem(AUTH_STORE, JSON.stringify(a)); return true; }
+  catch(e){ return false; }
+}
+function normPhrase(s){
+  return String(s||'').toLowerCase().replace(/[^a-z\s]/g,' ').trim().split(/\s+/).join(' ');
+}
+function makePhrase(){
+  const pick=new Uint32Array(6); crypto.getRandomValues(pick);
+  return Array.from(pick, n=>PHRASE_WORDS[n % PHRASE_WORDS.length]).join(' ');
+}
+
+let lockMode='login', pendingPhrase='', lockBusy=false;
+
+function lockEl(id){ return document.getElementById(id); }
+function showLockErr(msg){
+  const e=lockEl('lockErr');
+  if(!msg){ e.hidden=true; e.textContent=''; return; }
+  e.hidden=false; e.textContent=msg;
+}
+
+// A slow, growing pause after wrong guesses. Nothing here is a vault, but it
+// does stop someone idly trying passwords on a borrowed phone.
+function failCount(){ const a=readAuth(); return (a&&a.fails)||0; }
+function failDelay(n){ return n<3?0:Math.min(30000, 1000*Math.pow(2,n-3)); }
+
+function setLockMode(mode){
+  lockMode=mode;
+  const a=readAuth();
+  const setup = mode==='setup', recover = mode==='recover';
+  let shownName='Watch Rota';
+  try{ const raw=localStorage.getItem(STORE);
+    if(raw){ const t=JSON.parse(raw).title; if(t&&t.trim()) shownName=t.trim(); } }catch(e){}
+  lockEl('lockTitle').textContent = shownName;
+  lockEl('lockSub').textContent = setup
+    ? 'Pick a username and password for this rota. They are kept on this device only.'
+    : recover
+    ? 'Enter the six-word recovery phrase you saved when you set this up, then choose a new password.'
+    : 'Sign in to open the rota.';
+  lockEl('fUser').hidden   = recover;
+  lockEl('fPass2').hidden  = !(setup||recover);
+  lockEl('fPhrase').hidden = !recover;
+  lockEl('lpassLabel').textContent = (setup||recover) ? 'New password' : 'Password';
+  lockEl('lpass').setAttribute('autocomplete', (setup||recover)?'new-password':'current-password');
+  lockEl('lockGo').textContent = setup ? 'Create it' : recover ? 'Set new password' : 'Unlock';
+  lockEl('lockForgot').hidden = setup || recover;
+  lockEl('lockBack').hidden   = !recover;
+  lockEl('lockFoot').textContent = 'Build '+BUILD+' · '+BUILD_DATE
+    + (setup?'' : a&&a.user ? ' · signed in as '+a.user : '');
+  if(!setup && !recover && a && a.user) lockEl('luser').value=a.user;
+  showLockErr('');
+  lockEl('lpass').value=''; lockEl('lpass2').value=''; lockEl('lphrase').value='';
+}
+
+function openLock(){
+  const a=readAuth();
+  document.getElementById('lockwrap').hidden=false;
+  setLockMode(a && a.hash ? 'login' : 'setup');
+  setTimeout(()=>{
+    const a2=readAuth();
+    lockEl(a2&&a2.hash?'lpass':'luser').focus();
+  },60);
+}
+
+function unlockInto(){
+  document.getElementById('lockwrap').hidden=true;
+  document.getElementById('phrasewrap').hidden=true;
+  if(!window.__booted){ window.__booted=true; bootApp(); }
+}
+
+async function submitLock(ev){
+  ev.preventDefault();
+  if(lockBusy) return;
+  const pass=lockEl('lpass').value;
+  const user=lockEl('luser').value.trim();
+
+  if(lockMode==='setup'){
+    if(user.length<2) return showLockErr('Pick a username of at least 2 characters.');
+    if(pass.length<6) return showLockErr('Use a password of at least 6 characters.');
+    if(pass!==lockEl('lpass2').value) return showLockErr('The two passwords do not match.');
+    lockBusy=true; lockEl('lockGo').textContent='Setting up…';
+    try{
+      const phrase=makePhrase();
+      const pSalt=newSalt(), rSalt=newSalt();
+      const ok=writeAuth({ v:1, user,
+        salt:pSalt, hash:await kdf(pass,pSalt),
+        rsalt:rSalt, rhash:await kdf(normPhrase(phrase),rSalt),
+        iters:KDF_ITERS, fails:0, createdAt:Date.now() });
+      if(!ok){ lockBusy=false; setLockMode('setup');
+        return showLockErr("Couldn't save the login — browser storage is blocked."); }
+      pendingPhrase=phrase;
+      showPhraseScreen(phrase);
+    }catch(e){ console.error(e); showLockErr('Could not set that up. Try again.'); }
+    lockBusy=false;
+    return;
+  }
+
+  if(lockMode==='recover'){
+    const a=readAuth();
+    if(!a) return showLockErr('No login is set on this device.');
+    if(pass.length<6) return showLockErr('Use a password of at least 6 characters.');
+    if(pass!==lockEl('lpass2').value) return showLockErr('The two passwords do not match.');
+    lockBusy=true; lockEl('lockGo').textContent='Checking…';
+    try{
+      const got=await kdf(normPhrase(lockEl('lphrase').value), a.rsalt, a.iters);
+      if(got!==a.rhash){ lockBusy=false; setLockMode('recover');
+        return showLockErr('That recovery phrase does not match.'); }
+      const pSalt=newSalt();
+      a.salt=pSalt; a.hash=await kdf(pass,pSalt); a.fails=0;
+      writeAuth(a);
+      lockBusy=false;
+      setLockMode('login');
+      showLockErr('');
+      toast('Password changed');
+      unlockInto();
+    }catch(e){ console.error(e); lockBusy=false; setLockMode('recover');
+      showLockErr('Could not check that. Try again.'); }
+    return;
+  }
+
+  // login
+  const a=readAuth();
+  if(!a||!a.hash){ setLockMode('setup'); return; }
+  const n=failCount(), wait=failDelay(n);
+  lockBusy=true;
+  if(wait){ lockEl('lockGo').textContent='Wait '+Math.ceil(wait/1000)+'s…';
+    await new Promise(r=>setTimeout(r,wait)); }
+  lockEl('lockGo').textContent='Checking…';
+  try{
+    const got=await kdf(pass, a.salt, a.iters);
+    const userOk = !a.user || user.toLowerCase()===a.user.toLowerCase();
+    if(got===a.hash && userOk){
+      a.fails=0; writeAuth(a);
+      lockBusy=false;
+      unlockInto();
+      return;
+    }
+    a.fails=(a.fails||0)+1; writeAuth(a);
+    lockBusy=false; setLockMode('login');
+    showLockErr('That username and password do not match. '
+      + (a.fails>=3 ? 'There is a pause before the next try.' : ''));
+  }catch(e){ console.error(e); lockBusy=false; setLockMode('login');
+    showLockErr('Could not check that. Try again.'); }
+}
+
+function showPhraseScreen(phrase){
+  document.getElementById('lockwrap').hidden=true;
+  const w=document.getElementById('phrasewrap');
+  w.hidden=false;
+  document.getElementById('phraseOut').innerHTML=phrase.split(' ')
+    .map((x,i)=>'<span><b>'+(i+1)+'</b>'+esc(x)+'</span>').join('');
+  document.getElementById('phraseAck').checked=false;
+  document.getElementById('phraseDone').disabled=true;
+}
+
+function wireLock(){
+  document.getElementById('lockForm').addEventListener('submit',submitLock);
+  document.getElementById('lockForgot').onclick=()=>setLockMode('recover');
+  document.getElementById('lockBack').onclick=()=>setLockMode('login');
+  document.getElementById('phraseAck').onchange=e=>{
+    document.getElementById('phraseDone').disabled=!e.target.checked;
+  };
+  document.getElementById('phraseCopy').onclick=async()=>{
+    try{ await navigator.clipboard.writeText(pendingPhrase); toast('Phrase copied'); }
+    catch(e){ toast('Copy blocked — write the words down instead'); }
+  };
+  document.getElementById('phraseSave').onclick=()=>{
+    const stem=((S.title||'watch-rota').toLowerCase().replace(/[^a-z0-9]+/g,'-'))||'watch-rota';
+    const body='Watch Rota recovery phrase\n\n'+pendingPhrase
+      +'\n\nKeep this somewhere safe. It is the only way back in if the password\n'
+      +'is forgotten. Anyone holding these words can reset the password.\n';
+    offerFile(stem+'-recovery-phrase.txt', new Blob([body],{type:'text/plain'}));
+  };
+  document.getElementById('phraseDone').onclick=()=>{ pendingPhrase=''; unlockInto(); };
+}
+
+/* ---------- boot ---------- */
+function bootApp(){
+  load();
+  askPersistence();
+  reconnectFile();
+  renderBrand();
+  renderSaveChip();
+  renderSettings();
+  renderCrew();
+  renderRota();
+  if(!S.crew.length) showTab('crew');
+}
+wireLock();
+openLock();
+</script>
+</body>
+</html>
