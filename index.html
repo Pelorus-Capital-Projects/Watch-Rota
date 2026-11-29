@@ -127,13 +127,26 @@ button{cursor:pointer}
 @media(max-width:430px){ .savechip{font-size:9.5px;padding:5px 8px;letter-spacing:.02em} }
 
 /* protect-your-data banner */
+/* One slim line, not a card. The old block cost 234px and pushed a week and a
+   half of the month off a phone screen; the header chip and Settings carry the
+   full story, so this only has to be a reminder with a way in. */
 .protect{
+  display:flex;align-items:stretch;overflow:hidden;
   background:#FFF8EC;border:1px solid #E8D5AE;border-left:4px solid var(--warn);
-  border-radius:var(--r);padding:13px 15px;margin-bottom:14px;
+  border-radius:var(--r);margin-bottom:12px;
 }
-.protect h3{margin:0 0 5px;font-size:14.5px;font-weight:650;color:#6D4E1C}
-.protect p{margin:0 0 11px;font-size:13px;color:#6D4E1C;line-height:1.5}
-.protect .actions{margin:0}
+.protect .pmain{
+  flex:1;display:flex;align-items:center;gap:9px;min-height:44px;min-width:0;
+  background:transparent;border:0;padding:8px 12px;text-align:left;
+  font-size:13px;font-weight:550;color:#6D4E1C;line-height:1.35;
+}
+.protect .pmain b{font-weight:700;text-decoration:underline;text-underline-offset:2px}
+.protect .pdot{flex:none;width:8px;height:8px;border-radius:50%;background:var(--warn)}
+.protect .px{
+  flex:none;width:42px;background:transparent;border:0;border-left:1px solid #E8D5AE;
+  color:#9A7B45;font-size:20px;line-height:1;
+}
+.protect .px:active{background:#F6EAD4}
 #titleText{
   font-family:var(--display);font-weight:900;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
@@ -180,6 +193,11 @@ main{padding:16px 14px 60px;max-width:1180px;margin:0 auto}
 .nav:active{background:var(--shoal)}
 
 .actions{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+/* Add + sort on one row: the two old sort buttons wrapped to a row of their own. */
+.crewbar{flex-wrap:nowrap;align-items:stretch}
+.crewbar #addcrew{flex:1;min-width:0;white-space:nowrap}
+.sortseg{flex:none;min-height:44px}
+.sortseg button{padding:10px 13px;white-space:nowrap}
 .btn{
   border:1px solid var(--ink);background:var(--ink);color:#fff;
   padding:12px 16px;border-radius:var(--r);font-weight:600;font-size:14px;min-height:44px;
@@ -290,13 +308,28 @@ main{padding:16px 14px 60px;max-width:1180px;margin:0 auto}
 }
 .crewtop .chev{color:var(--slate);font-size:12px;transition:transform .15s;flex:none;width:14px}
 .crewcard.open .chev{transform:rotate(90deg)}
+.crewtop .nmwrap{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
 .crewtop .nm{
-  flex:1;font-size:16px;font-weight:650;min-width:0;
+  font-size:16px;font-weight:650;min-width:0;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
 }
+.crewtop .nmsub{
+  font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;
+  color:var(--ink-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.crewcard.off .nmsub{opacity:.75}
 .crewcard .fields[hidden]{display:none}
 /* undo */
-.btn.undo{background:var(--magenta);border-color:var(--magenta);color:#fff}
+/* Undo used to be the loudest thing on the screen while "Fill this month" sat
+   quiet beside it. It keeps a magenta marker so it stays findable, but the one
+   solid button on the page is now the primary action. */
+.btn.undo{
+  background:var(--card);border-color:var(--rule-strong);color:var(--ink);font-weight:550;
+  display:inline-flex;align-items:center;gap:7px;
+}
+.btn.undo::before{
+  content:"";width:7px;height:7px;border-radius:50%;background:var(--magenta);flex:none;
+}
 .btn[disabled]{opacity:.42;pointer-events:none}
 
 /* first-run prompt */
@@ -630,10 +663,12 @@ main{padding:16px 14px 60px;max-width:1180px;margin:0 auto}
   <!-- CREW -->
   <section class="panel" id="p-crew">
     <div id="protectwrap2"></div>
-    <div class="actions">
+    <div class="actions crewbar">
       <button class="btn" id="addcrew">Add crew member</button>
-      <button class="btn quiet" id="sortname">Sort by name</button>
-      <button class="btn quiet" id="sortrank">Sort by rank</button>
+      <div class="seg sortseg" id="segSort" role="group" aria-label="Sort crew by">
+        <button type="button" data-sort="name" aria-pressed="false">Name</button>
+        <button type="button" data-sort="rank" aria-pressed="false">Rank</button>
+      </div>
     </div>
     <div id="crewlist"></div>
   </section>
@@ -827,7 +862,7 @@ const STORE = 'crewWatchRota.v1';
 // version has its crew brought across and everything else started fresh,
 // because months and settings built under the old rules no longer hold.
 const APP_VERSION = 3;
-const BUILD = '4';
+const BUILD = '5';
 const BUILD_DATE = 'November 2026';
 // Days the vessel is not running a watch at all. They hold no crew and are
 // skipped when a month is filled — the rotation simply picks up the next day.
@@ -864,6 +899,7 @@ let S = {
   crew:[],
   assignments:{},   // "YYYY-MM-DD" -> crewId
   pinned:{},        // "YYYY-MM-DD" -> true  (manual, survives regeneration)
+  sortMode:'',      // '' | 'name' | 'rank' — which order the crew list is in
   settings:{ weekStart:1, spillBefore:2, spillAfter:2, lean:1 }
 };
 let view = new Date();
@@ -907,7 +943,13 @@ function renderUndo(){
   const b = document.getElementById('undo');
   if(!b) return;
   b.hidden = !undoSnap;
-  if(undoSnap) b.textContent = 'Undo ' + undoSnap.what;
+  if(undoSnap){
+    // Short label so the row fits; the full description stays on the control
+    // for screen readers, and the toast afterwards names what came back.
+    b.textContent = 'Undo';
+    b.setAttribute('aria-label', 'Undo ' + undoSnap.what);
+    b.title = 'Undo ' + undoSnap.what;
+  }
 }
 
 function load(){
@@ -2129,6 +2171,15 @@ function buildSheet(y,m){
 /* =========================================================================
    Render — crew
    ========================================================================= */
+// Rank drives the whole weekend rule, so it belongs on the collapsed row —
+// otherwise finding the Chief Officer among eighteen names means opening
+// every card in turn.
+function crewSub(c){
+  const r=(c.rank||'').trim(), d=(c.dept||'').trim();
+  if(r&&d) return r+' · '+d;
+  return r || d || 'No rank set';
+}
+
 function renderCrew(){
   const el=document.getElementById('crewlist');
   if(!S.crew.length){
@@ -2143,7 +2194,10 @@ function renderCrew(){
       +'<div class="crewtop">'
         +'<button class="grab2" data-ex="'+i+'" aria-expanded="'+open+'">'
           +'<span class="chev">▶</span>'
-          +'<span class="nm">'+esc(c.name||'Unnamed')+'</span>'
+          +'<span class="nmwrap">'
+            +'<span class="nm">'+esc(c.name||'Unnamed')+'</span>'
+            +'<span class="nmsub">'+esc(crewSub(c))+'</span>'
+          +'</span>'
         +'</button>'
         +'<label class="sw"><input type="checkbox" data-f="embarked" data-i="'+i+'"'
           +(c.embarked?' checked':'')+' aria-label="Embarked"><span></span></label>'
@@ -2358,15 +2412,19 @@ function renderProtect(){
   const el={ set innerHTML(v){ els.forEach(x=>x.innerHTML=v); } };
   const atRisk = S.crew.length>0 && fileState!=='linked' && !protectHidden;
   if(!atRisk){ el.innerHTML=''; return; }
-  el.innerHTML='<div class="protect"><h3>Your crew is only in this browser</h3>'
-    +'<p>'+(canBindFile()
-      ? 'Browsers clear this kind of storage on their own, and "clear browsing data" wipes it. Point it at a file and every change is written there as well.'
-      : 'On a phone or tablet the browser deletes this after about a week of not opening the app. Settings shows the two ways to stop that.')
-    +'</p><div class="actions">'
-    +(canBindFile()?'<button class="btn" data-protect="file">Keep it in a file</button>':'')
-    +'<button class="btn ghost" data-protect="how">'+(canBindFile()?'Download a backup':'Show me how')+'</button>'
-    +'<button class="btn quiet" data-protect="later">Later</button>'
-    +'</div></div>';
+  const act = canBindFile() ? 'file' : 'how';
+  const cue = canBindFile() ? 'keep it in a file' : 'show me how';
+  el.innerHTML='<div class="protect">'
+    +'<button class="pmain" data-protect="'+act+'" '
+      +'title="'+(canBindFile()
+        ? 'Write every change to a file on this computer as well'
+        : 'Open Settings and show the ways to stop the browser clearing this')+'">'
+      +'<span class="pdot" aria-hidden="true"></span>'
+      +'<span>Crew saved in this browser only &mdash; <b>'+cue+'</b></span>'
+    +'</button>'
+    +'<button class="px" data-protect="later" aria-label="Dismiss this reminder" '
+      +'title="Dismiss">&times;</button>'
+    +'</div>';
 }
 
 function renderBrand(){
@@ -2693,14 +2751,23 @@ document.getElementById('assign').addEventListener('click',e=>{
 });
 
 document.getElementById('addcrew').onclick=addCrew;
-document.getElementById('sortname').onclick=()=>{
-  S.crew.sort((a,b)=>(a.name||'').localeCompare(b.name||''));
-  save(); renderCrew(); toast('Sorted by name');
-};
-document.getElementById('sortrank').onclick=()=>{
-  S.crew.sort((a,b)=>rankOrder(a)-rankOrder(b)||(a.name||'').localeCompare(b.name||''));
-  save(); renderCrew(); toast('Sorted by rank');
-};
+// One control instead of two buttons that wrapped onto a row of their own,
+// and it now shows which order the list is actually in.
+function applySort(mode){
+  if(mode==='rank') S.crew.sort((a,b)=>rankOrder(a)-rankOrder(b)||(a.name||'').localeCompare(b.name||''));
+  else S.crew.sort((a,b)=>(a.name||'').localeCompare(b.name||''));
+  S.sortMode=mode; save(); renderCrew(); renderSortSeg();
+}
+function renderSortSeg(){
+  const seg=document.getElementById('segSort'); if(!seg) return;
+  seg.querySelectorAll('[data-sort]').forEach(b=>
+    b.setAttribute('aria-pressed', String(b.dataset.sort===S.sortMode)));
+}
+document.getElementById('segSort').addEventListener('click',e=>{
+  const b=e.target.closest('[data-sort]'); if(!b) return;
+  applySort(b.dataset.sort);
+  toast(b.dataset.sort==='rank'?'Sorted by rank':'Sorted by name');
+});
 document.getElementById('crewlist').addEventListener('input',e=>{
   const f=e.target.dataset.f; if(f===undefined) return;
   const c=S.crew[Number(e.target.dataset.i)]; if(!c) return;
@@ -2711,6 +2778,10 @@ document.getElementById('crewlist').addEventListener('input',e=>{
   const card=e.target.closest('.crewcard');
   if(card){
     if(f==='name') card.querySelector('.nm').textContent=c.name||'Unnamed';
+    if(f==='name'||f==='rank'||f==='dept'){
+      const sub=card.querySelector('.nmsub');
+      if(sub) sub.textContent=crewSub(c);
+    }
     if(f==='embarked'||f==='from') card.classList.toggle('off',!rostered(c));
   }
   if(f==='rank' && !c.dept && RANK_DEPT[c.rank]){
@@ -3146,6 +3217,7 @@ function bootApp(){
   renderSaveChip();
   renderSettings();
   renderCrew();
+  renderSortSeg();
   renderRota();
   if(!S.crew.length) showTab('crew');
 }
