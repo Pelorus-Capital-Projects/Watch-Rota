@@ -3,6 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Resolves only when served from the repo; beside the single downloaded file
+     it 404s harmlessly. Installing the app is what gets durable storage granted
+     outright rather than merely asked for. -->
+<link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>Crew Watch Rota</title>
@@ -220,7 +224,7 @@ main{padding:16px 14px 60px;max-width:1180px;margin:0 auto}
 .calhead div.we{color:var(--ink);background:var(--shoal)}
 .cell{
   border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);
-  min-height:74px;padding:5px 4px 6px;position:relative;
+  min-height:74px;padding:5px 3px 6px;position:relative;
   display:flex;flex-direction:column;background:var(--card);
   text-align:left;width:100%;font:inherit;
 }
@@ -308,6 +312,11 @@ main{padding:16px 14px 60px;max-width:1180px;margin:0 auto}
 }
 .crewtop .chev{color:var(--slate);font-size:12px;transition:transform .15s;flex:none;width:14px}
 .crewcard.open .chev{transform:rotate(90deg)}
+.crewcount{
+  margin:-6px 0 12px;font-size:11.5px;font-weight:650;letter-spacing:.07em;
+  text-transform:uppercase;color:var(--slate);
+}
+.crewcount:empty{display:none}
 .crewtop .nmwrap{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
 .crewtop .nm{
   font-size:16px;font-weight:650;min-width:0;
@@ -390,6 +399,12 @@ main{padding:16px 14px 60px;max-width:1180px;margin:0 auto}
 .sheetfoot{padding:0 18px 8px}
 .sheetfoot .btn{width:100%}
 
+/* Green read as "on", but on for what. */
+.swlab{
+  flex:none;font-size:10.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;
+  color:var(--slate);
+}
+.crewcard:not(.off) .swlab{color:var(--ink-soft)}
 .sw{position:relative;width:48px;height:28px;flex:none}
 .sw input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
 .sw span{
@@ -487,7 +502,18 @@ main{padding:16px 14px 60px;max-width:1180px;margin:0 auto}
   background:transparent;border:0;border-top:1px solid var(--rule);padding:14px 18px;font-size:15px;min-height:52px;
 }
 .opt:active{background:var(--shoal)}
+.opt .optnm{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .opt .tag{margin-left:auto;font-size:11px;color:var(--slate);text-align:right;padding-left:10px}
+/* Sits inside the crew group, below the vessel rows, so the common pick stays
+   at the top of the sheet where it was. */
+.optfind{padding:6px 18px 10px;border-top:1px solid var(--rule)}
+.optfind input{
+  width:100%;min-height:42px;padding:9px 12px;font:inherit;font-size:15px;
+  background:var(--bg);border:1px solid var(--rule-strong);border-radius:10px;color:var(--ink);
+}
+.optfind input::placeholder{color:var(--slate)}
+.optfind input:focus{outline:2px solid var(--magenta);outline-offset:-1px}
+.optnone{padding:16px 18px;font-size:14px;color:var(--slate);border-top:1px solid var(--rule)}
 .optgroup{
   padding:12px 18px 4px;font-size:11px;letter-spacing:.09em;text-transform:uppercase;
   color:var(--slate);font-weight:650;
@@ -495,7 +521,10 @@ main{padding:16px 14px 60px;max-width:1180px;margin:0 auto}
 .opt.vopt{font-weight:600}
 .opt .tag.close{color:var(--warn);font-weight:600}
 .opt.rankwarn{color:var(--ink-soft)}
+/* The colour alone was easy to miss when the person set is far down the list. */
 .opt.sel{font-weight:650;color:var(--magenta)}
+.opt.sel::before{content:"✓";flex:none;font-weight:700;margin-right:-2px}
+.opt:not(.sel)::before{content:"";flex:none;width:11px}
 .opt.no{color:var(--slate)}
 
 /* ---------- print ---------- */
@@ -670,6 +699,7 @@ main{padding:16px 14px 60px;max-width:1180px;margin:0 auto}
         <button type="button" data-sort="rank" aria-pressed="false">Rank</button>
       </div>
     </div>
+    <p class="crewcount" id="crewcount"></p>
     <div id="crewlist"></div>
   </section>
 
@@ -862,7 +892,7 @@ const STORE = 'crewWatchRota.v1';
 // version has its crew brought across and everything else started fresh,
 // because months and settings built under the old rules no longer hold.
 const APP_VERSION = 3;
-const BUILD = '5';
+const BUILD = '6';
 const BUILD_DATE = 'November 2026';
 // Days the vessel is not running a watch at all. They hold no crew and are
 // skipped when a month is filled — the rotation simply picks up the next day.
@@ -1616,11 +1646,20 @@ function fitNames(){
   const names=document.querySelectorAll('.cell .who');
   const cell=document.querySelector('.cell');
   if(!names.length||!cell) return;
-  const room=cell.clientWidth-10;
+  const room=cell.clientWidth-7;
   if(room<=0) return;
-  let longest=1;
-  names.forEach(el=>{ longest=Math.max(longest, el.textContent.trim().length); });
-  const fs=Math.max(8, Math.min(12.5, room/(longest*0.655)));
+  // Sizing to the single longest name let one outlier shrink the whole sheet —
+  // one eight-letter name pinned every cell to the 8px floor. Size to the third
+  // longest instead and let the two above it clip to an ellipsis, which stays
+  // readable where a grey smudge does not.
+  // Distinct names, not cells: someone standing four watches would otherwise
+  // fill the top of this list alone and drag the sheet back down.
+  const seen=new Set();
+  names.forEach(el=>{ const t=el.textContent.trim(); if(t) seen.add(t); });
+  const lens=[...seen].map(t=>t.length).sort((a,b)=>b-a);
+  if(!lens.length) return;
+  const target=lens[Math.min(lens.length-1,2)];
+  const fs=Math.max(10, Math.min(12.5, room/(target*0.655)));
   const ls=fs<10.5?'0':'.04em';
   names.forEach(el=>{ el.style.fontSize=fs.toFixed(1)+'px'; el.style.letterSpacing=ls; });
 }
@@ -1806,7 +1845,8 @@ function renderTally(y,m){
   const {t,w}=monthCounts(y,m);
   const prev=weekendsInMonth(y,m-1);
   let h='<div class="tally"><h2>Watches this month'
-    +'<span class="cols">last w/e · this w/e · total</span></h2>';
+    +'<span class="cols">weekends last month · weekends this month · '
+    +'all watches this month</span></h2>';
   S.crew.forEach(c=>{
     const n=t[c.id], wk=w[c.id], pw=prev[c.id]||0;
     if(!active(c)&&!n&&!pw) return;
@@ -2174,6 +2214,18 @@ function buildSheet(y,m){
 // Rank drives the whole weekend rule, so it belongs on the collapsed row —
 // otherwise finding the Chief Officer among eighteen names means opening
 // every card in turn.
+// Saves counting rows to find out who is actually aboard.
+function renderCrewCount(){
+  const el=document.getElementById('crewcount'); if(!el) return;
+  const live=S.crew.filter(c=>!c.archived);
+  const on=live.filter(c=>c.embarked).length;
+  const arch=S.crew.length-live.length;
+  if(!live.length && !arch){ el.textContent=''; return; }
+  const bits=[live.length+' crew', on+' embarked'];
+  if(arch) bits.push(arch+' archived');
+  el.textContent=bits.join(' · ');
+}
+
 function crewSub(c){
   const r=(c.rank||'').trim(), d=(c.dept||'').trim();
   if(r&&d) return r+' · '+d;
@@ -2181,6 +2233,7 @@ function crewSub(c){
 }
 
 function renderCrew(){
+  renderCrewCount();
   const el=document.getElementById('crewlist');
   if(!S.crew.length){
     el.innerHTML='<div class="empty-state"><p>No crew yet. Add everyone who could stand a watch, '
@@ -2199,8 +2252,9 @@ function renderCrew(){
             +'<span class="nmsub">'+esc(crewSub(c))+'</span>'
           +'</span>'
         +'</button>'
+        +'<span class="swlab">'+(c.embarked?'Onboard':'Ashore')+'</span>'
         +'<label class="sw"><input type="checkbox" data-f="embarked" data-i="'+i+'"'
-          +(c.embarked?' checked':'')+' aria-label="Embarked"><span></span></label>'
+          +(c.embarked?' checked':'')+' aria-label="Onboard"><span></span></label>'
       +'</div>'
       +'<div class="fields"'+(open?'':' hidden')+'>'
         +fld(i,'name','Name','text',c.name)
@@ -2305,7 +2359,15 @@ function openAssign(k){
       +v.label+'<span class="tag">nobody on watch</span></button>';
   });
   h+='<button class="opt no" data-pick="">Leave this day empty</button>';
-  h+='<div class="optgroup">Put someone on watch</div>';
+  h+='<div class="optgroup" data-keep="1">Put someone on watch</div>';
+  // Only once the list is long enough to be worth scrolling. Never autofocused:
+  // the vessel rows above are the common pick, and a keyboard springing up over
+  // them every time you tap a day would be worse than the scroll.
+  if(avail.length+rest.length>8){
+    h+='<div class="optfind"><input type="search" id="asgFind" placeholder="Find a name"'
+      +' autocapitalize="none" autocorrect="off" spellcheck="false"'
+      +' aria-label="Find a crew member"></div>';
+  }
   avail.forEach(c=>{
     const bits=[];
     if(c.dept) bits.push(c.dept);
@@ -2316,21 +2378,40 @@ function openAssign(k){
     if(n) bits.push(n);
     const rb=blockedDay(c,d);
     if(rb) bits.push('not a '+DOW_LONG[d.getDay()]+' by rank');
-    h+='<button class="opt'+(cur===c.id?' sel':'')+(rb?' rankwarn':'')+'" data-pick="'+c.id+'">'
-      +esc(c.name)
+    h+='<button class="opt'+(cur===c.id?' sel':'')+(rb?' rankwarn':'')+'" data-pick="'+c.id+'"'
+      +' data-name="'+esc((c.name||'').toLowerCase())+'">'
+      +'<span class="optnm">'+esc(c.name)+'</span>'
       +'<span class="tag'+(n||rb?' close':'')+'">'+bits.join(' · ')+'</span></button>';
   });
   if(rest.length){
-    h+='<div style="padding:12px 18px 4px;font-size:11px;letter-spacing:.09em;'
-      +'text-transform:uppercase;color:var(--slate);font-weight:650">Not available this day</div>';
+    h+='<div class="optgroup resthead">Not available this day</div>';
     rest.forEach(c=>{
-      h+='<button class="opt no'+(cur===c.id?' sel':'')+'" data-pick="'+c.id+'">'+esc(c.name)
+      h+='<button class="opt no'+(cur===c.id?' sel':'')+'" data-pick="'+c.id+'"'
+        +' data-name="'+esc((c.name||'').toLowerCase())+'">'
+        +'<span class="optnm">'+esc(c.name)+'</span>'
         +'<span class="tag">'
         +(!rostered(c)?'ashore':'outside dates')
         +'</span></button>';
     });
   }
-  document.getElementById('asgOpts').innerHTML=h;
+  h+='<div class="optnone" id="asgNone" hidden>No crew match that.</div>';
+  const opts=document.getElementById('asgOpts');
+  opts.innerHTML=h;
+
+  const find=document.getElementById('asgFind');
+  if(find){
+    const rows=[...opts.querySelectorAll('.opt[data-name]')];
+    const heads=[...opts.querySelectorAll('.optgroup, .resthead')];
+    find.addEventListener('input',()=>{
+      const q=find.value.trim().toLowerCase();
+      let shown=0;
+      rows.forEach(b=>{ const hit=!q||b.dataset.name.includes(q); b.hidden=!hit; if(hit) shown++; });
+      // While searching, the vessel rows and their heading only get in the way.
+      opts.querySelectorAll('.vopt, .opt.no[data-pick=""]').forEach(b=>{ b.hidden=!!q; });
+      heads.forEach(hd=>{ hd.hidden = !!q && hd.dataset.keep!=='1'; });
+      document.getElementById('asgNone').hidden = shown>0;
+    });
+  }
   document.getElementById('assign').classList.add('on');
 }
 function closeAssign(){ document.getElementById('assign').classList.remove('on'); asgKey=null; }
@@ -2783,6 +2864,11 @@ document.getElementById('crewlist').addEventListener('input',e=>{
       if(sub) sub.textContent=crewSub(c);
     }
     if(f==='embarked'||f==='from') card.classList.toggle('off',!rostered(c));
+    if(f==='embarked'){
+      const lab=card.querySelector('.swlab');
+      if(lab) lab.textContent=c.embarked?'Onboard':'Ashore';
+      renderCrewCount();
+    }
   }
   if(f==='rank' && !c.dept && RANK_DEPT[c.rank]){
     c.dept=RANK_DEPT[c.rank];
