@@ -461,6 +461,7 @@ main{padding:16px 14px 60px;max-width:1180px;margin:0 auto}
 }
 .opt.vopt{font-weight:600}
 .opt .tag.close{color:var(--warn);font-weight:600}
+.opt.rankwarn{color:var(--ink-soft)}
 .opt.sel{font-weight:650;color:var(--magenta)}
 .opt.no{color:var(--slate)}
 
@@ -1160,16 +1161,21 @@ function leavingSoon(c,d){
   const gap=Math.round((parseKey(c.to)-d)/DAY);
   return gap>0 && gap<=7;
 }
-function eligible(c,d){
+// Everything except the rank restriction — who could stand this day if you
+// put them there by hand. The rota won't choose these for a blocked day, but
+// you can, and that choice stands.
+function pickable(c,d){
   if(c.archived) return false;          // left the boat; kept only for the record
   if(!named(c)) return false;
-  if(blockedDay(c,d)) return false;
   const f=parseKey(c.from), t=parseKey(c.to);
-  // Travel days are never watch days: nobody stands a watch on the day they
-  // fly in or the day they fly out.
-  if(t && d>=t) return false;        // a departure date always takes them off
-  if(f) return d>f;                  // an arrival date puts them on, toggle or not
-  return !!c.embarked;               // no dates at all: the toggle decides
+  if(t && d>=t) return false;
+  if(f) return d>f;
+  return !!c.embarked;
+}
+function eligible(c,d){
+  if(!pickable(c,d)) return false;
+  if(blockedDay(c,d)) return false;     // rank: only the rota is bound by this
+  return true;
 }
 
 // The first weekend day a new arrival can take, leaning to their department.
@@ -1712,7 +1718,8 @@ function renderWhy(y,m){
     if(satCrew.length) bits.push(satCrew.join(', ')+' on Saturdays');
     if(sunCrew.length) bits.push(sunCrew.join(', ')+' on Sundays');
     lines.push('By rank, '+bits.join(' and ')+' for the weekend, Monday to Thursday '
-      +'otherwise, and no Fridays.');
+      +'otherwise, and no Fridays. The rota will not place them on the other days, '
+      +'but you can: tap a day and pick them, and it stays put.');
   }
 
   S.crew.forEach(c=>{
@@ -1847,16 +1854,15 @@ function renderWarnings(y,m){
   // Same again for rank: changing one can strand the weekend days it no longer allows.
   const wrongDay=[];
   for(let i=1;i<=last;i++){
-    const d=new Date(y,m,i), id=S.assignments[key(d)];
-    if(!id) continue;
+    const d=new Date(y,m,i), k=key(d), id=S.assignments[k];
+    if(!id||S.pinned[k]) continue;      // set by hand: that is your call
     const c=crewById(id);
-    if(c&&named(c)&&blockedDay(c,d))
-      wrongDay.push(esc(c.name)+' on '+fmtShort(d));
+    if(c&&named(c)&&blockedDay(c,d)) wrongDay.push(esc(c.name)+' on '+fmtShort(d));
   }
   if(wrongDay.length) out.push(wrongDay.join('; ')
     +' — '+(wrongDay.length===1?'that rank does':'those ranks do')
     +' not stand a watch on that day. Refill the month to move '
-    +(wrongDay.length===1?'it':'them')+'.');
+    +(wrongDay.length===1?'it':'them')+', or tap the day to set it by hand.');
 
   // joining and departing crew
   S.crew.forEach(c=>{
@@ -2224,8 +2230,11 @@ function openAssign(k){
     ? 'Currently '+(crewById(cur)?crewById(cur).name:'unknown')+'. Pick someone else, or clear the day.'
     : 'Nobody on this day yet.';
 
-  const avail=S.crew.filter(c=>eligible(c,d));
-  const rest=S.crew.filter(c=>!eligible(c,d)&&named(c)&&active(c));
+  // Rank-blocked crew sit at the end of the list you can pick from, not under
+  // "not available" — picking one is allowed and the rota leaves it alone.
+  const avail=S.crew.filter(c=>pickable(c,d))
+    .sort((a,b)=>(blockedDay(a,d)?1:0)-(blockedDay(b,d)?1:0));
+  const rest=S.crew.filter(c=>!pickable(c,d)&&named(c)&&active(c));
   const {t,w}=monthCounts(d.getFullYear(),d.getMonth());
   const pw=weekendsInMonth(d.getFullYear(),d.getMonth()-1);
   const ord=n=>n+(n%10==1&&n%100!=11?'st':n%10==2&&n%100!=12?'nd':n%10==3&&n%100!=13?'rd':'th');
@@ -2251,8 +2260,11 @@ function openAssign(k){
     if(pw[c.id]) bits.push(pw[c.id]+' w/e last month');
     const n=near(c.id);
     if(n) bits.push(n);
-    h+='<button class="opt'+(cur===c.id?' sel':'')+'" data-pick="'+c.id+'">'+esc(c.name)
-      +'<span class="tag'+(n?' close':'')+'">'+bits.join(' · ')+'</span></button>';
+    const rb=blockedDay(c,d);
+    if(rb) bits.push('not a '+DOW_LONG[d.getDay()]+' by rank');
+    h+='<button class="opt'+(cur===c.id?' sel':'')+(rb?' rankwarn':'')+'" data-pick="'+c.id+'">'
+      +esc(c.name)
+      +'<span class="tag'+(n||rb?' close':'')+'">'+bits.join(' · ')+'</span></button>';
   });
   if(rest.length){
     h+='<div style="padding:12px 18px 4px;font-size:11px;letter-spacing:.09em;'
@@ -2260,7 +2272,7 @@ function openAssign(k){
     rest.forEach(c=>{
       h+='<button class="opt no'+(cur===c.id?' sel':'')+'" data-pick="'+c.id+'">'+esc(c.name)
         +'<span class="tag">'
-        +(blockedDay(c,d)?'not this day, by rank':!rostered(c)?'ashore':'outside dates')
+        +(!rostered(c)?'ashore':'outside dates')
         +'</span></button>';
     });
   }
