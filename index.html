@@ -908,7 +908,7 @@ const STORE = 'crewWatchRota.v1';
 // version has its crew brought across and everything else started fresh,
 // because months and settings built under the old rules no longer hold.
 const APP_VERSION = 3;
-const BUILD = '8';
+const BUILD = '9';
 const BUILD_DATE = 'November 2026';
 // Days the vessel is not running a watch at all. They hold no crew and are
 // skipped when a month is filled — the rotation simply picks up the next day.
@@ -925,10 +925,13 @@ const MONTHS_SH = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sept','Oct',
 // Seniority order, most senior first. Used for the rank picker and rank sort.
 const RANKS = ['Chief Officer','Chief Stew','Second Officer','Second Stew',
   'Lead Deck','Deckhand','Stewardess','Head Chef','Sous Chef'];
-// Filling in the department for the ranks where it isn't a judgement call.
+// The department each rank belongs to. Galley sits under interior, so both chefs
+// are interior. Every rank in RANKS is now mapped — there is no rank left where
+// this is a judgement call, which is why picking a rank settles the department.
 const RANK_DEPT = {
   'Chief Officer':'Deck','Second Officer':'Deck','Lead Deck':'Deck','Deckhand':'Deck',
-  'Chief Stew':'Interior','Second Stew':'Interior','Stewardess':'Interior'
+  'Chief Stew':'Interior','Second Stew':'Interior','Stewardess':'Interior',
+  'Head Chef':'Interior','Sous Chef':'Interior'
 };
 function rankOrder(c){
   const i = RANKS.indexOf(c.rank||'');
@@ -2970,7 +2973,11 @@ document.getElementById('crewlist').addEventListener('input',e=>{
       renderCrewCount();
     }
   }
-  if(f==='rank' && !c.dept && RANK_DEPT[c.rank]){
+  // Picking a rank settles the department, not only when it was left blank.
+  // Every rank maps to exactly one department, so a Head Chef sitting in Deck is
+  // a leftover rather than a choice. Change the department afterwards if you
+  // mean to — that sticks until the rank is changed again.
+  if(f==='rank' && RANK_DEPT[c.rank] && c.dept!==RANK_DEPT[c.rank]){
     c.dept=RANK_DEPT[c.rank];
     save(); renderCrew();
   }
