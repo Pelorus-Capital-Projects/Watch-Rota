@@ -892,7 +892,7 @@ const STORE = 'crewWatchRota.v1';
 // version has its crew brought across and everything else started fresh,
 // because months and settings built under the old rules no longer hold.
 const APP_VERSION = 3;
-const BUILD = '6';
+const BUILD = '7';
 const BUILD_DATE = 'November 2026';
 // Days the vessel is not running a watch at all. They hold no crew and are
 // skipped when a month is filled — the rotation simply picks up the next day.
@@ -1119,8 +1119,15 @@ let importNote='';
 function freshSettings(){ return {weekStart:1,spillBefore:2,spillAfter:2,lean:1}; }
 
 function applyRestore(d){
-  const old=(Number(d.appVersion)||0) < APP_VERSION;
+  // Three cases, not two. A backup written before the stamp existed carries no
+  // appVersion at all, and those are mostly current — treating them as ancient
+  // is what silently emptied them. Restore such a backup whole and say what it
+  // is, rather than destroying data on a guess. Only a backup that states an
+  // older version loses its months, because then we actually know.
+  const stamped = d.appVersion!==undefined;
+  const old = stamped && (Number(d.appVersion)||0) < APP_VERSION;
   const months=new Set(Object.keys(d.assignments||{}).map(k=>k.slice(0,7))).size;
+  const unstamped = !stamped && months>0;
 
   S=Object.assign({title:'Watch Rota',logo:'',vessel:'',crew:[],assignments:{},pinned:{},
     status:{},carried:{},settings:freshSettings()},d);
@@ -1148,7 +1155,12 @@ function applyRestore(d){
       +'Settings were started fresh.';
   }else{
     S.settings=Object.assign(freshSettings(),S.settings);
-    importNote='';
+    importNote = unstamped
+      ? S.crew.length+' crew and '+months+' month'+(months===1?'':'s')+' restored. '
+        +'This backup carries no build stamp, so if it was made some time ago its '
+        +'month'+(months===1?'':'s')+' may have been built under earlier watch rules — '
+        +'check the warnings, and press Fill this month to rebuild any you want redone.'
+      : '';
   }
   delete S.settings.spill;
 
@@ -1156,7 +1168,7 @@ function applyRestore(d){
   if(typeof S.logo!=='string'||!/^data:image\//.test(S.logo)) S.logo='';
   pruneOrphans();
   save(); renderBrand(); renderCrew(); renderSettings(); renderRota();
-  return {old, crew:S.crew.length, months};
+  return {old, unstamped, crew:S.crew.length, months};
 }
 
 // Ask the browser to treat this as real storage rather than a disposable cache.
@@ -2998,7 +3010,16 @@ document.getElementById('bindfile').onclick=bindNewFile;
 document.getElementById('grantfile').onclick=grantFile;
 document.getElementById('openfile').onclick=openRotaFile;
 document.getElementById('exp').onclick=()=>{
-  const blob=new Blob([JSON.stringify(S,null,2)],{type:'application/json'});
+  // Stamp the build. applyRestore has always read d.appVersion to tell whether a
+  // backup predates the current watch rules, but nothing ever wrote it — so every
+  // backup read as ancient, and restoring one threw away the months, the hand-set
+  // days, the vessel markers and the settings, keeping only the crew.
+  const payload=Object.assign({}, S, {
+    appVersion: APP_VERSION,
+    build: BUILD,
+    exportedAt: new Date().toISOString()
+  });
+  const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
   const name='watch-rota-backup-'+key(new Date())+'.json';
   offerFile(name, blob).then(r=>{
     if(r==='declined'){ toast('Backup not saved'); return; }
@@ -3013,7 +3034,9 @@ document.getElementById('impfile').onchange=e=>{
   r.onload=()=>{
     try{
       const d=JSON.parse(r.result);
-      if(!d.crew) throw new Error('not a rota backup');
+      if(!d||!Array.isArray(d.crew)){
+        const e=new Error('not a rota backup'); e.rotaShape=true; throw e;
+      }
       S=Object.assign({title:'Watch Rota',logo:'',vessel:'',crew:[],assignments:{},pinned:{},
         settings:{weekStart:1,spillBefore:2,spillAfter:2,lean:1}},d);
       if(typeof S.title!=='string'||!S.title.trim()) S.title='Watch Rota';
@@ -3023,10 +3046,22 @@ document.getElementById('impfile').onchange=e=>{
         S.settings.spillBefore=S.settings.spillAfter=S.settings.spill;
       }
       delete S.settings.spill;
-      const r=applyRestore(d);
-      toast(r.old ? r.crew+' crew loaded — older backup, settings and months left behind'
-                  : 'Backup restored');
-    }catch(err){ toast("That file isn't a rota backup"); }
+      // Not `r`: that shadowed the FileReader above it inside this same block,
+      // so `r.result` on the first line of the try hit the temporal dead zone
+      // and threw before any file was ever read. Every restore failed, and the
+      // catch reported it as a bad file.
+      const res=applyRestore(d);
+      toast(res.old ? res.crew+' crew loaded — older backup, settings and months left behind'
+          : res.unstamped ? res.crew+' crew and '+res.months+' month'+(res.months===1?'':'s')+' restored'
+          : 'Backup restored');
+    }catch(err){
+      console.error('Restore failed:', err);
+      // Say which it was. A fault in here is not the same as a bad file, and
+      // blaming the file sent the last one of these the wrong way for a week.
+      const bad = (err instanceof SyntaxError) || err.rotaShape;
+      toast(bad ? "That file isn't a rota backup"
+                : 'Could not read that backup — something went wrong here, not in the file.');
+    }
   };
   r.readAsText(f); e.target.value='';
 };
