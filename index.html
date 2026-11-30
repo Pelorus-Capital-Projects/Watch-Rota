@@ -312,6 +312,22 @@ main{padding:16px 14px 60px;max-width:1180px;margin:0 auto}
 }
 .crewtop .chev{color:var(--slate);font-size:12px;transition:transform .15s;flex:none;width:14px}
 .crewcard.open .chev{transform:rotate(90deg)}
+/* Typed date field: the text box is the real control, the native date input is
+   kept alive at 1px purely so the calendar button has something to open —
+   display:none would stop showPicker() working. */
+.dwrap{position:relative;display:flex;align-items:stretch;gap:6px}
+.dwrap .dtext{flex:1;min-width:0;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.dwrap .dtext.bad{border-color:var(--magenta);box-shadow:0 0 0 1px var(--magenta) inset}
+.dwrap .dpick{position:absolute;left:10px;bottom:0;width:1px;height:1px;
+  opacity:0;pointer-events:none;border:0;padding:0;margin:0}
+.dbtn{
+  flex:none;width:42px;display:grid;place-items:center;
+  background:var(--card);border:1px solid var(--rule-strong);border-radius:10px;
+  color:var(--slate);cursor:pointer;
+}
+.dbtn:hover{color:var(--ink);border-color:var(--ink-soft)}
+.dbtn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.5;
+  stroke-linecap:round;stroke-linejoin:round}
 .crewcount{
   margin:-6px 0 12px;font-size:11.5px;font-weight:650;letter-spacing:.07em;
   text-transform:uppercase;color:var(--slate);
@@ -892,7 +908,7 @@ const STORE = 'crewWatchRota.v1';
 // version has its crew brought across and everything else started fresh,
 // because months and settings built under the old rules no longer hold.
 const APP_VERSION = 3;
-const BUILD = '7';
+const BUILD = '8';
 const BUILD_DATE = 'November 2026';
 // Days the vessel is not running a watch at all. They hold no crew and are
 // skipped when a month is filled — the rotation simply picks up the next day.
@@ -2272,9 +2288,9 @@ function renderCrew(){
         +fld(i,'name','Name','text',c.name)
         +sel(i,'dept','Department',c.dept,['Deck','Interior'])
         +sel(i,'rank','Rank',c.rank,RANKS,'Never printed on the rota')
-        +fld(i,'from','Arrives on','date',c.from,
+        +dfld(i,'from','Arrives on',c.from,
              'Puts them on the rota from the day after, toggle or not. No watch on the day itself.')
-        +fld(i,'to','Departs on','date',c.to,'No watch this day. Takes the day before; the weekend goes to the crew staying.')
+        +dfld(i,'to','Departs on',c.to,'No watch this day. Takes the day before; the weekend goes to the crew staying.')
       +'</div>'
       +(open?'<div class="crewfoot">'
         +'<button class="btn ghost" data-arch="'+i+'">Archive</button>'
@@ -2303,6 +2319,51 @@ function renderCrew(){
 function fld(i,f,lab,type,val,hint){
   return '<div class="f'+(hint?' wide':'')+'"><label>'+lab+'</label>'
     +'<input type="'+type+'" data-f="'+f+'" data-i="'+i+'" value="'+esc(val||'')+'">'
+    +(hint?'<span class="hint">'+hint+'</span>':'')+'</div>';
+}
+
+// --- Dates ------------------------------------------------------------------
+// A native <input type="date"> hands day/month/year stepping to the browser, and
+// the browser does not reliably step on to the year. This app runs on a PC, so
+// the field is ours: digits in, slashes placed for you, dd/mm/yyyy straight
+// through with no segments to get stuck in. The native calendar is still one
+// click away behind the button.
+function isoToUk(iso){
+  if(!iso||!/^\d{4}-\d{2}-\d{2}$/.test(iso)) return '';
+  const [y,m,d]=iso.split('-'); return d+'/'+m+'/'+y;
+}
+function ukToIso(s){
+  const m=/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(String(s||'').trim());
+  if(!m) return null;
+  const d=+m[1], mo=+m[2], y=+m[3];
+  if(y<1900||y>2999) return null;
+  const dt=new Date(y,mo-1,d);                       // also rejects 31 February
+  if(dt.getFullYear()!==y||dt.getMonth()!==mo-1||dt.getDate()!==d) return null;
+  return y+'-'+String(mo).padStart(2,'0')+'-'+String(d).padStart(2,'0');
+}
+function autoSlash(raw){
+  // Only ever ADD the separator the typist has not reached yet. Re-deriving the
+  // whole string from its digits turns a hand-typed 1/2/2027 into 12/20/27.
+  const s=String(raw||'').replace(/\/{2,}/g,'/');   // they typed the one we just added
+  if(/^\d{2}$/.test(s)) return s+'/';
+  if(/^\d{1,2}\/\d{2}$/.test(s)) return s+'/';
+  return s;
+}
+function dfld(i,f,lab,val,hint){
+  return '<div class="f wide"><label>'+lab+'</label>'
+    +'<div class="dwrap">'
+      +'<input type="text" class="dtext" data-df="'+f+'" data-i="'+i+'"'
+        +' inputmode="numeric" autocomplete="off" spellcheck="false" maxlength="10"'
+        +' placeholder="dd/mm/yyyy" value="'+esc(isoToUk(val))+'">'
+      +'<input type="date" class="dpick" data-f="'+f+'" data-i="'+i+'"'
+        +' value="'+esc(val||'')+'" tabindex="-1" aria-hidden="true">'
+      +'<button type="button" class="dbtn" data-dopen="'+f+'" data-i="'+i+'"'
+        +' aria-label="Open the calendar for '+esc(lab)+'" title="Pick from a calendar">'
+        +'<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">'
+        +'<rect x="1.6" y="3.2" width="12.8" height="11.2" rx="1.6"/>'
+        +'<path d="M1.6 6.8h12.8M5.2 1.6v3.2M10.8 1.6v3.2"/></svg>'
+      +'</button>'
+    +'</div>'
     +(hint?'<span class="hint">'+hint+'</span>':'')+'</div>';
 }
 function sel(i,f,lab,val,opts,hint){
@@ -2862,6 +2923,28 @@ document.getElementById('segSort').addEventListener('click',e=>{
   toast(b.dataset.sort==='rank'?'Sorted by rank':'Sorted by name');
 });
 document.getElementById('crewlist').addEventListener('input',e=>{
+  // Typed date field. Reformat only while appending at the end, so a caret put
+  // back into the middle of a date is not yanked away mid-edit.
+  const df=e.target.dataset.df;
+  if(df!==undefined){
+    const c2=S.crew[Number(e.target.dataset.i)]; if(!c2) return;
+    const el=e.target, atEnd = el.selectionStart===el.value.length;
+    if(atEnd){
+      const shaped=autoSlash(el.value);
+      if(shaped!==el.value){ el.value=shaped; el.setSelectionRange(shaped.length,shaped.length); }
+    }
+    const iso = el.value.trim()==='' ? '' : ukToIso(el.value);
+    el.classList.toggle('bad', iso===null);
+    if(iso!==null){                       // null means "not a date yet" — leave it be
+      c2[df]=iso; save();
+      const pick=el.parentNode.querySelector('.dpick'); if(pick) pick.value=iso;
+      const card=el.closest('.crewcard');
+      if(card&&df==='from') card.classList.toggle('off',!rostered(c2));
+      renderRota();
+    }
+    return;
+  }
+
   const f=e.target.dataset.f; if(f===undefined) return;
   const c=S.crew[Number(e.target.dataset.i)]; if(!c) return;
   c[f]= e.target.type==='checkbox' ? e.target.checked : e.target.value;
@@ -2874,6 +2957,11 @@ document.getElementById('crewlist').addEventListener('input',e=>{
     if(f==='name'||f==='rank'||f==='dept'){
       const sub=card.querySelector('.nmsub');
       if(sub) sub.textContent=crewSub(c);
+    }
+    // Picked from the calendar: put it back into the field you can read.
+    if(f==='from'||f==='to'){
+      const txt=e.target.parentNode&&e.target.parentNode.querySelector('.dtext');
+      if(txt){ txt.value=isoToUk(c[f]); txt.classList.remove('bad'); }
     }
     if(f==='embarked'||f==='from') card.classList.toggle('off',!rostered(c));
     if(f==='embarked'){
@@ -2888,7 +2976,25 @@ document.getElementById('crewlist').addEventListener('input',e=>{
   }
   renderRota();
 });
+// Tidy a half-typed date when you leave the field: 1/2/2027 becomes 01/02/2027,
+// and anything that still is not a date is put back to what was last saved
+// rather than left sitting there looking accepted.
+document.getElementById('crewlist').addEventListener('blur',e=>{
+  const df=e.target.dataset&&e.target.dataset.df; if(df===undefined) return;
+  const c=S.crew[Number(e.target.dataset.i)]; if(!c) return;
+  const iso=ukToIso(e.target.value);
+  e.target.value = e.target.value.trim()==='' ? '' : (iso ? isoToUk(iso) : isoToUk(c[df]));
+  e.target.classList.remove('bad');
+},true);
+
+// The calendar is still there for anyone who would rather point at it.
 document.getElementById('crewlist').addEventListener('click',e=>{
+  const open=e.target.closest('[data-dopen]');
+  if(open){
+    const pick=open.parentNode.querySelector('.dpick');
+    if(pick){ try{ pick.showPicker(); }catch(err){ pick.focus(); pick.click(); } }
+    return;
+  }
   const ex=e.target.closest('[data-ex]');
   if(ex){
     const c=S.crew[Number(ex.dataset.ex)];
