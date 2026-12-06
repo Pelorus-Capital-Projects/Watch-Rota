@@ -757,6 +757,18 @@ main{padding:16px 14px 60px;max-width:1180px;margin:0 auto}
       </div>
     </div>
 
+    <div class="set" id="seedCard">
+      <h3>Standing crew</h3>
+      <p>The regular roster, held in the app itself rather than in this browser. It fills
+         in on its own if the browser is ever found empty — but you can bring it in at any
+         time here. Anyone already on your list is left exactly as they are; the rest come
+         in off the boat with no dates. Nothing is deleted or overwritten.</p>
+      <div id="seedState"></div>
+      <div class="actions" style="margin:0">
+        <button class="btn ghost" id="seedAdd">Bring in the standing crew</button>
+      </div>
+    </div>
+
     <div class="set">
       <h3>Rota name</h3>
       <p>What this rota is called, shown at the top of every screen.</p>
@@ -908,7 +920,7 @@ const STORE = 'crewWatchRota.v1';
 // version has its crew brought across and everything else started fresh,
 // because months and settings built under the old rules no longer hold.
 const APP_VERSION = 3;
-const BUILD = '10';
+const BUILD = '11';
 const BUILD_DATE = 'November 2026';
 // Days the vessel is not running a watch at all. They hold no crew and are
 // skipped when a month is filled — the rotation simply picks up the next day.
@@ -2726,6 +2738,25 @@ function renderStorage(){
   renderSaveChip();
   renderProtect();
   renderBackup();
+  renderSeedState();
+}
+
+// Say up front what pressing the button would actually do, so it is never a
+// guess whether something is about to be overwritten.
+function renderSeedState(){
+  const el=document.getElementById('seedState'); if(!el) return;
+  const have=new Set(S.crew.map(c=>(c.name||'').trim().toLowerCase()).filter(Boolean));
+  const missing=SEED_CREW.filter(c=>!have.has(c.name.toLowerCase()));
+  const btn=document.getElementById('seedAdd');
+  if(!missing.length){
+    el.innerHTML='<p class="hint">All '+SEED_CREW.length+' are already on your list.</p>';
+    if(btn){ btn.disabled=true; btn.textContent='All of them are already here'; }
+    return;
+  }
+  el.innerHTML='<p class="hint">'+missing.length+' of '+SEED_CREW.length+' not on your list yet: '
+    +esc(missing.map(c=>c.name).join(', '))+'.</p>';
+  if(btn){ btn.disabled=false;
+    btn.textContent='Bring in '+missing.length+(missing.length===1?' crew member':' crew'); }
 }
 function renderBackup(){
   const el=document.getElementById('backupState');
@@ -3169,6 +3200,24 @@ document.getElementById('newPhrase').onclick=async()=>{
 document.getElementById('bindfile').onclick=bindNewFile;
 document.getElementById('grantfile').onclick=grantFile;
 document.getElementById('openfile').onclick=openRotaFile;
+// Matched on name, so pressing it twice adds nobody twice, and someone you
+// deleted on purpose only comes back if you ask for them here.
+document.getElementById('seedAdd').onclick=()=>{
+  const have=new Set(S.crew.map(c=>(c.name||'').trim().toLowerCase()).filter(Boolean));
+  const missing=SEED_CREW.filter(c=>!have.has(c.name.toLowerCase()));
+  if(!missing.length){ toast('They are all on your list already'); return; }
+  // No undo entry: pushUndo only covers the rota, not the crew list, so it would
+  // offer to undo something it cannot. This only adds, and each one can be deleted.
+  missing.forEach((c,n)=>S.crew.push({
+    id:'seed'+Date.now()+n, name:c.name, rank:c.rank, dept:c.dept,
+    embarked:false, from:'', to:'', archived:false, seedWeekend:0, seedTotal:0
+  }));
+  save(); renderCrew(); renderSeedState(); renderRota();
+  toast(missing.length+(missing.length===1?' crew member':' crew')+' added, all off the boat'
+    +' — switch them on and set their dates');
+  showTab('crew');
+};
+
 document.getElementById('exp').onclick=()=>{
   // Stamp the build. applyRestore has always read d.appVersion to tell whether a
   // backup predates the current watch rules, but nothing ever wrote it — so every
