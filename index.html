@@ -908,7 +908,7 @@ const STORE = 'crewWatchRota.v1';
 // version has its crew brought across and everything else started fresh,
 // because months and settings built under the old rules no longer hold.
 const APP_VERSION = 3;
-const BUILD = '9';
+const BUILD = '10';
 const BUILD_DATE = 'November 2026';
 // Days the vessel is not running a watch at all. They hold no crew and are
 // skipped when a month is filled — the rotation simply picks up the next day.
@@ -1001,7 +1001,45 @@ function renderUndo(){
   }
 }
 
+// The standing crew, written into the app rather than only into the browser, so
+// that a wiped browser still comes back with the roster instead of nothing.
+// Everyone starts OFF the boat: switch them on and set the dates as they arrive.
+// These are a starting point, not a fixture — rename, re-rank or delete any of
+// them and that sticks. They are only laid down when the app finds no saved
+// record at all, which means a first run or a browser that has been cleared.
+// Ranks must read exactly as they do in RANKS or the dropdown will not match
+// them, which is why "2nd Officer" and "2nd Stew" are written out in full.
+const SEED_CREW = [
+  {name:'Jono',     rank:'Chief Officer',  dept:'Deck'},
+  {name:'Sam',      rank:'Chief Officer',  dept:'Deck'},
+  {name:'Liz',      rank:'Chief Stew',     dept:'Interior'},
+  {name:'Jen',      rank:'Chief Stew',     dept:'Interior'},
+  {name:'Bryce',    rank:'Second Officer', dept:'Deck'},
+  {name:'Espe',     rank:'Second Officer', dept:'Deck'},
+  {name:'Nadea',    rank:'Second Stew',    dept:'Interior'},
+  {name:'Mereanna', rank:'Second Stew',    dept:'Interior'},
+  {name:'Jacob',    rank:'Lead Deck',      dept:'Deck'},
+  {name:'Will',     rank:'Deckhand',       dept:'Deck'},
+  {name:'Mac',      rank:'Deckhand',       dept:'Deck'},
+  {name:'Ryan',     rank:'Deckhand',       dept:'Deck'},
+  {name:'Sav',      rank:'Stewardess',     dept:'Interior'},
+  {name:'Dora',     rank:'Stewardess',     dept:'Interior'},
+  {name:'Tilly',    rank:'Stewardess',     dept:'Interior'},
+  {name:'Jasper',   rank:'Head Chef',      dept:'Interior'},
+  {name:'Linus',    rank:'Head Chef',      dept:'Interior'},
+  {name:'Seb',      rank:'Sous Chef',      dept:'Interior'}
+];
+function seedCrew(){
+  return SEED_CREW.map((c,n)=>({
+    id:'seed'+n, name:c.name, rank:c.rank, dept:c.dept,
+    embarked:false,                 // off the boat until you say otherwise
+    from:'', to:'', archived:false,
+    seedWeekend:0, seedTotal:0
+  }));
+}
+
 function load(){
+  let read=false;
   try{
     const raw = localStorage.getItem(STORE);
     if(raw){
@@ -1022,6 +1060,7 @@ function load(){
       S.pinned = d.pinned || {};
       S.status = d.status || {};
       S.carried = d.carried || {};
+      read=true;
     }
   }catch(e){
     // A half-written or damaged record must never be silently overwritten by
@@ -1032,9 +1071,17 @@ function load(){
       if(raw){ localStorage.setItem(STORE+'.damaged.'+Date.now(), raw); rescued=true; }
     }catch(e2){}
   }
+  // No record read at all — a first run, a cleared browser, or a record too
+  // damaged to parse. Lay the standing crew back down rather than opening empty.
+  if(!read){
+    S.crew = seedCrew();
+    freshSeed = true;
+    save();                      // hold it straight away so edits behave normally
+  }
   pruneOrphans();
 }
 let rescued=false;
+let freshSeed=false;
 let lastSaveOk=true, lastWrite=0, protectHidden=false;
 
 function save(){
@@ -3454,6 +3501,13 @@ function bootApp(){
   renderSortSeg();
   renderRota();
   if(!S.crew.length) showTab('crew');
+  if(freshSeed){
+    // Say so plainly: an empty browser looks the same as a lost rota, and the
+    // difference matters when deciding whether to go and find a backup.
+    showTab('crew');
+    toast('Nothing was saved in this browser, so the standing crew has been '
+      +'laid back down — all off the boat. Load a backup if you have one.');
+  }
 }
 wireLock();
 openLock();
