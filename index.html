@@ -536,7 +536,6 @@ main{padding:16px 14px 60px;max-width:1180px;margin:0 auto}
 }
 .opt.vopt{font-weight:600}
 .opt .tag.close{color:var(--warn);font-weight:600}
-.opt.rankwarn{color:var(--ink-soft)}
 /* The colour alone was easy to miss when the person set is far down the list. */
 .opt.sel{font-weight:650;color:var(--magenta)}
 .opt.sel::before{content:"✓";flex:none;font-weight:700;margin-right:-2px}
@@ -920,7 +919,7 @@ const STORE = 'crewWatchRota.v1';
 // version has its crew brought across and everything else started fresh,
 // because months and settings built under the old rules no longer hold.
 const APP_VERSION = 3;
-const BUILD = '11';
+const BUILD = '12';
 const BUILD_DATE = 'November 2026';
 // Days the vessel is not running a watch at all. They hold no crew and are
 // skipped when a month is filled — the rotation simply picks up the next day.
@@ -1882,16 +1881,9 @@ function renderWhy(y,m){
 
   lines.push('Nobody is placed within '+MIN_GAP+' days of their own last watch — '
     +'that gap is never relaxed, so a day is left empty before it is broken.');
-  const satCrew=S.crew.filter(c=>rostered(c)&&weekendDayOf(c)===6).map(c=>c.name);
-  const sunCrew=S.crew.filter(c=>rostered(c)&&weekendDayOf(c)===0).map(c=>c.name);
-  if(satCrew.length||sunCrew.length){
-    const bits=[];
-    if(satCrew.length) bits.push(satCrew.join(', ')+' on Saturdays');
-    if(sunCrew.length) bits.push(sunCrew.join(', ')+' on Sundays');
-    lines.push('By rank, '+bits.join(' and ')+' for the weekend, Monday to Thursday '
-      +'otherwise, and no Fridays. The rota will not place them on the other days, '
-      +'but you can: tap a day and pick them, and it stays put.');
-  }
+  // The rank weekend rule is deliberately not explained here, or anywhere else
+  // on screen. It still governs what the rota builds — see weekendDayOf and
+  // blockedDay — it is simply not described to the reader.
 
   S.crew.forEach(c=>{
     if(!c.from||!named(c)||c.archived) return;
@@ -2023,7 +2015,9 @@ function renderWarnings(y,m){
     +(offDates.length>4?'; and '+(offDates.length-4)+' more':'')
     +'. Refill the month to move '+(offDates.length===1?'it':'them')+'.');
 
-  // Same again for rank: changing one can strand the weekend days it no longer allows.
+  // A rank landing on a day its rank does not cover is reported as a day worth
+  // refilling, without naming rank as the reason. The rota never places one
+  // there itself; this only catches a rank edited after a month was built.
   const wrongDay=[];
   for(let i=1;i<=last;i++){
     const d=new Date(y,m,i), k=key(d), id=S.assignments[k];
@@ -2032,8 +2026,8 @@ function renderWarnings(y,m){
     if(c&&named(c)&&blockedDay(c,d)) wrongDay.push(esc(c.name)+' on '+fmtShort(d));
   }
   if(wrongDay.length) out.push(wrongDay.join('; ')
-    +' — '+(wrongDay.length===1?'that rank does':'those ranks do')
-    +' not stand a watch on that day. Refill the month to move '
+    +' — '+(wrongDay.length===1?'this watch is':'these watches are')
+    +' better placed elsewhere. Refill the month to move '
     +(wrongDay.length===1?'it':'them')+', or tap the day to set it by hand.');
 
   // joining and departing crew
@@ -2473,10 +2467,10 @@ function openAssign(k){
     ? 'Currently '+(crewById(cur)?crewById(cur).name:'unknown')+'. Pick someone else, or clear the day.'
     : 'Nobody on this day yet.';
 
-  // Rank-blocked crew sit at the end of the list you can pick from, not under
-  // "not available" — picking one is allowed and the rota leaves it alone.
-  const avail=S.crew.filter(c=>pickable(c,d))
-    .sort((a,b)=>(blockedDay(a,d)?1:0)-(blockedDay(b,d)?1:0));
+  // No rank-based reordering either: sinking the blocked ones to the bottom
+  // would signal the rule just as plainly as labelling them. Everyone pickable
+  // is listed in the ordinary order.
+  const avail=S.crew.filter(c=>pickable(c,d));
   const rest=S.crew.filter(c=>!pickable(c,d)&&named(c)&&active(c));
   const {t,w}=monthCounts(d.getFullYear(),d.getMonth());
   const pw=weekendsInMonth(d.getFullYear(),d.getMonth()-1);
@@ -2511,12 +2505,13 @@ function openAssign(k){
     if(pw[c.id]) bits.push(pw[c.id]+' w/e last month');
     const n=near(c.id);
     if(n) bits.push(n);
-    const rb=blockedDay(c,d);
-    if(rb) bits.push('not a '+DOW_LONG[d.getDay()]+' by rank');
-    h+='<button class="opt'+(cur===c.id?' sel':'')+(rb?' rankwarn':'')+'" data-pick="'+c.id+'"'
+    // Nothing here says anything about the rank weekend rule. A rank-blocked
+    // crew member is offered exactly like anyone else and reads the same; the
+    // rule lives in blockedDay and binds only what the rota builds itself.
+    h+='<button class="opt'+(cur===c.id?' sel':'')+'" data-pick="'+c.id+'"'
       +' data-name="'+esc((c.name||'').toLowerCase())+'">'
       +'<span class="optnm">'+esc(c.name)+'</span>'
-      +'<span class="tag'+(n||rb?' close':'')+'">'+bits.join(' · ')+'</span></button>';
+      +'<span class="tag'+(n?' close':'')+'">'+bits.join(' · ')+'</span></button>';
   });
   if(rest.length){
     h+='<div class="optgroup resthead">Not available this day</div>';
